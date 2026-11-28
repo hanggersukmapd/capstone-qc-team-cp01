@@ -1,0 +1,10 @@
+# Python 3.14: jangan pin versi, pip pilih wheel cp314 (pydantic-core >= 2.41)
+fastapi
+uvicorn
+pydantic
+python-multipart
+httpx
+rank-bm25
+numpy
+# opsional — dense embedding lokal (torch CPU ~250MB)
+# sentence-transformers

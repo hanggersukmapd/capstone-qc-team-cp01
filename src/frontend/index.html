@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Inspeksi Cacat — Tahap 3</title>
+<style>
+  :root { --ok:#107c10; --rev:#e3a21a; --rej:#d13438; --bg:#f3f2f1; --card:#fff; --txt:#323130; }
+  @media (prefers-color-scheme: dark) {
+    :root { --bg:#1f1f1f; --card:#292929; --txt:#f3f2f1; }
+  }
+  * { box-sizing: border-box; }
+  body { font-family: system-ui, sans-serif; margin:0; background:var(--bg); color:var(--txt); }
+  .wrap { max-width: 1000px; margin:0 auto; padding: 24px; }
+  h1 { font-size: 1.5rem; margin: 0 0 16px; }
+  .card { background:var(--card); border:1px solid #8a8886; border-radius:8px; padding:16px; margin-bottom:16px; }
+  .row { display:flex; gap:12px; flex-wrap:wrap; align-items:center; margin-bottom:12px; }
+  label { font-weight:600; min-width:100px; }
+  input[type=file] { flex:1; }
+  button { background:#0078d4; color:#fff; border:none; border-radius:4px; padding:8px 16px; font-size:1rem; cursor:pointer; }
+  button:disabled { opacity:0.5; cursor:not-allowed; }
+  button.secondary { background:#605e5c; }
+  .badge { display:inline-block; padding:4px 10px; border-radius:999px; font-weight:600; font-size:.85rem; }
+  .badge.ok { background:#dff6dd; color:var(--ok); }
+  .badge.review { background:#fff3cd; color:#8a6d1b; }
+  .badge.reject { background:#fce4e4; color:var(--rej); }
+  .grid { display:grid; grid-template-columns: 1fr 1fr; gap:16px; }
+  @media (max-width: 760px) { .grid { grid-template-columns: 1fr; } }
+  pre { background:#1e1e1e; color:#d4d4d4; padding:12px; border-radius:6px; overflow:auto; font-size:.85rem; max-height:400px; }
+  .section { margin-top:16px; }
+  .section h3 { margin:0 0 8px; font-size:1rem; color:#8a8886; }
+  .section ul { margin:0; padding-left:18px; }
+  .section li { margin:4px 0; }
+  .confirm { background:#fff3cd; border:1px solid #e3a21a; border-radius:6px; padding:12px; margin-top:12px; }
+  .confirm h4 { margin:0 0 8px; }
+  .confirm li { margin:4px 0; }
+  .loading { opacity:0.6; pointer-events:none; }
+  .hidden { display:none; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>📋 Inspeksi Cacat Produk Plastik — Tahap 3</h1>
+  <p style="color:#605e5c">Upload gambar produk → jika DEMO_MODE aktif, pakai hasil deteksi simulasi → generate laporan inspeksi berbasis knowledge base + RAG.</p>
+
+  <div class="card">
+    <div class="row">
+      <label>Gambar:</label>
+      <input type="file" id="fileInput" accept="image/*" />
+    </div>
+    <div class="row">
+      <button id="btnDetect" onclick="detect()">1. Deteksi (Tahap 1–2)</button>
+      <button id="btnReport" onclick="generateReport()" disabled>2. Generate Laporan (Tahap 3)</button>
+      <button class="secondary" onclick="reset()">Reset</button>
+    </div>
+    <div id="detectStatus" class="hidden" style="margin-top:8px;color:#605e5c"></div>
+  </div>
+
+  <div id="detectCard" class="card hidden">
+    <h3>Hasil Deteksi (simulasi jika DEMO_MODE)</h3>
+    <div class="grid">
+      <div>
+        <strong>Verdict:</strong> <span id="verdictBadge" class="badge"></span>
+        <div style="margin-top:8px"><strong>Skor:</strong> <span id="score">-</span>/100</div>
+        <div><strong>Coverage:</strong> <span id="cov">-</span>%</div>
+      </div>
+      <div>
+        <strong>Cacat terdeteksi:</strong>
+        <ul id="detectedList"></ul>
+      </div>
+    </div>
+  </div>
+
+  <div id="reportCard" class="card hidden">
+    <h3>Laporan Inspeksi</h3>
+    <div class="section">
+      <h3>Ringkasan</h3>
+      <p id="ringkasan">-</p>
+    </div>
+    <div id="cacatSections"></div>
+    <div id="confirmBox" class="confirm hidden">
+      <h4>⚠️ Perlu Konfirmasi</h4>
+      <ul id="confirmList"></ul>
+    </div>
+    <div class="section">
+      <h3>Sumber / Sitasi</h3>
+      <pre id="citations">-</pre>
+    </div>
+    <div class="section">
+      <h3>Debug / Raw JSON</h3>
+      <pre id="rawJson">-</pre>
+    </div>
+  </div>
+</div>
+
+<script>
+const API = "/api";
+let lastBoxes = [];
+let lastVerdict = null;
+
+async function detect() {
+  const f = document.getElementById("fileInput").files[0];
+  if (!f) { alert("Pilih gambar dulu"); return; }
+  const fd = new FormData(); fd.append("file", f);
+  const btn = document.getElementById("btnDetect");
+  btn.disabled = true; btn.textContent = "Mendeteksi...";
+  try {
+    const r = await fetch(`${API}/detect`, { method:"POST", body:fd });
+    const j = await r.json();
+    if (!r.ok) throw new Error(j.detail?.pesan || j.detail || "detect gagal");
+    showDetect(j);
+  } catch (e) {
+    alert("Detect error: " + e.message);
+  } finally { btn.disabled = false; btn.textContent = "1. Deteksi (Tahap 1–2)"; }
+}
+
+function showDetect(j) {
+  lastBoxes = j.boxes;
+  lastVerdict = j.verdict;
+  document.getElementById("detectCard").classList.remove("hidden");
+  document.getElementById("detectStatus").classList.add("hidden");
+  document.getElementById("btnReport").disabled = false;
+
+  const v = j.verdict;
+  const badge = document.getElementById("verdictBadge");
+  badge.textContent = v.verdict;
+  badge.className = "badge " + (v.verdict==="ACCEPT"?"ok":v.verdict==="REVIEW"?"review":"reject");
+  document.getElementById("score").textContent = v.score;
+  document.getElementById("cov").textContent = v.coverage_pct;
+  const ul = document.getElementById("detectedList");
+  ul.innerHTML = "";
+  j.boxes.forEach(b => {
+    const li = document.createElement("li");
+    li.textContent = `${b.class_name} (conf ${(b.confidence*100).toFixed(0)}%, luas ${b.area_pct}%) — ${b.severity}`;
+    ul.appendChild(li);
+  });
+}
+
+async function generateReport() {
+  if (!lastBoxes.length) { alert("Belum ada hasil deteksi"); return; }
+  const btn = document.getElementById("btnReport");
+  btn.disabled = true; btn.textContent = "Generate...";
+  document.getElementById("reportCard").classList.remove("hidden");
+  try {
+    const r = await fetch(`${API}/inspection/report`, {
+      method:"POST", headers:{"Content-Type":"application/json"},
+      body: JSON.stringify({ boxes: lastBoxes, top_k: 8 })
+    });
+    const j = await r.json();
+    if (!r.ok) throw new Error(j.detail || "report gagal");
+    renderReport(j);
+  } catch (e) {
+    alert("Report error: " + e.message);
+  } finally { btn.disabled = false; btn.textContent = "2. Generate Laporan (Tahap 3)"; }
+}
+
+function renderReport(j) {
+  document.getElementById("ringkasan").textContent = j.ringkasan || "-";
+  const sec = document.getElementById("cacatSections");
+  sec.innerHTML = "";
+  (j.cacat || []).forEach(c => {
+    const div = document.createElement("div");
+    div.className = "section";
+    div.innerHTML = `<h3>${c.class_name}</h3>`;
+    ["penyebab","parameter_proses","tindakan_korektif","tindakan_preventif"].forEach(k => {
+      const arr = c[k] || [];
+      if (arr.length) {
+        div.innerHTML += `<h4>${k.replace(/_/g," ")}</h4><ul>${arr.map(x=>`<li>${x}</li>`).join("")}</ul>`;
+      }
+    });
+    sec.appendChild(div);
+  });
+  const cf = j.perlu_konfirmasi || [];
+  if (cf.length) {
+    document.getElementById("confirmBox").classList.remove("hidden");
+    document.getElementById("confirmList").innerHTML = cf.map(x=>`<li><strong>${x.pertanyaan}</strong> — ${x.alasan}</li>`).join("");
+  } else {
+    document.getElementById("confirmBox").classList.add("hidden");
+  }
+  document.getElementById("citations").textContent = JSON.stringify(j.sitasi || [], null, 2);
+  document.getElementById("rawJson").textContent = JSON.stringify(j, null, 2);
+}
+
+function reset() {
+  lastBoxes = []; lastVerdict = null;
+  document.getElementById("fileInput").value = "";
+  document.getElementById("detectCard").classList.add("hidden");
+  document.getElementById("reportCard").classList.add("hidden");
+  document.getElementById("detectStatus").classList.add("hidden");
+  document.getElementById("btnReport").disabled = true;
+  document.getElementById("btnDetect").disabled = false;
+}
+</script>
+</body>
+</html>

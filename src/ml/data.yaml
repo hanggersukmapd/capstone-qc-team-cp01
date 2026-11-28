@@ -1,0 +1,22 @@
+# Dataset config YOLO — diisi Wafiq, dipakai Rifan.
+# path relatif terhadap lokasi file ini saat training dijalankan,
+# atau override dengan `--data <abs path>`.
+path: ../../data/annotated
+train: images/train
+val: images/val
+test: images/test
+
+nc: 12
+names:
+  0: short_shot
+  1: flash
+  2: warpage
+  3: flow_mark
+  4: silver_streak
+  5: sink_mark
+  6: weld_line
+  7: scratch
+  8: burn_mark
+  9: color_deviation
+  10: darkspot
+  11: foreign_particle

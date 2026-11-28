@@ -1,0 +1,9 @@
+fastapi==0.118.0
+uvicorn==0.37.0
+pydantic==2.11.9
+python-multipart==0.0.20
+httpx==0.28.1
+numpy==2.3.3
+rank-bm25==0.2.2
+# embedding lokal (CPU) — torch CPU wheel besar (~250MB), lihat README
+sentence-transformers==5.1.1

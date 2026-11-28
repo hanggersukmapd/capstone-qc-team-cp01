@@ -1,0 +1,33 @@
+# Python
+.venv/
+__pycache__/
+*.py[cod]
+*.egg-info/
+
+# Environment / secrets
+.env
+.env.*
+!.env.example
+
+# Model weights & dataset besar
+models/*.pt
+models/*.pth
+models/*.onnx
+data/raw/
+data/dataset/
+
+# Runtime
+*.log
+uploads/
+out/
+
+# OS / editor
+Thumbs.db
+desktop.ini
+.DS_Store
+.vscode/
+.idea/
+
+# File sementara Excel/Windows
+~$*
+nul
