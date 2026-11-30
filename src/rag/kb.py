@@ -28,16 +28,9 @@ TODO_MARK = "<!-- TODO -->"
 CLASS_META = {
     "short_shot":       {"kode": "D1", "kategori": "Dimensional", "severity": "kritis"},
     "flash":            {"kode": "D2", "kategori": "Dimensional", "severity": "mayor"},
-    "warpage":          {"kode": "D3", "kategori": "Dimensional", "severity": "mayor"},
-    "flow_mark":        {"kode": "S1", "kategori": "Surface",     "severity": "minor"},
-    "silver_streak":    {"kode": "S2", "kategori": "Surface",     "severity": "minor"},
-    "sink_mark":        {"kode": "S3", "kategori": "Surface",     "severity": "minor"},
-    "weld_line":        {"kode": "S4", "kategori": "Surface",     "severity": "minor"},
-    "scratch":          {"kode": "S5", "kategori": "Surface",     "severity": "minor"},
-    "burn_mark":        {"kode": "M1", "kategori": "Material",    "severity": "kritis"},
-    "color_deviation":  {"kode": "M2", "kategori": "Material",    "severity": "mayor"},
-    "darkspot":         {"kode": "C1", "kategori": "Contamination","severity": "mayor"},
-    "foreign_particle": {"kode": "C2", "kategori": "Contamination","severity": "kritis"},
+    "silver_streak":    {"kode": "D3", "kategori": "Surface",     "severity": "minor"},
+    "filter_media_over":{"kode": "D4", "kategori": "Dimensional", "severity": "mayor"},
+    "minus_collar":     {"kode": "D5", "kategori": "Dimensional", "severity": "kritis"},
 }
 
 
@@ -131,8 +124,8 @@ if __name__ == "__main__":
     cov = kb_coverage()
     print(f"Total chunks: {len(chunks)}  | chunk terisi: "
           f"{sum(1 for c in chunks if not c.meta['sumber_belum_lengkap'])}")
-    print(f"Kelas berisi: {sum(1 for v in cov.values() if v['terisi'])}/12")
-    assert len(chunks) == 96, f"harus 12 kelas x 8 seksi, dapat {len(chunks)}"
+    print(f"Kelas berisi: {sum(1 for v in cov.values() if v['terisi'])}/{len(CLASS_META)}")
+    assert len(chunks) == len(CLASS_META) * 8, f"harus {len(CLASS_META)} kelas x 8 seksi, dapat {len(chunks)}"
     for c in chunks[:4]:
         print(f"  [{c.class_name}] {c.section}: {c.text[:60]!r}")
     print("parser OK")

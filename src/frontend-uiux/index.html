@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+<title>QC Inspeksi - PLASTIC GEAR A-12</title>
+<link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+
+<main class="app">
+
+  <!-- ============ HEADER ============ -->
+  <header class="header">
+    <h1 class="header-title" id="partName">PLASTIC GEAR A-12</h1>
+    <div class="badge-status running" id="statusBadge">
+      <span class="dot"></span><span class="lbl" id="statusLabel">RUNNING</span>
+    </div>
+    <button class="btn-keterangan" id="btnDetail" type="button">
+      <span class="info-ico">i</span><span>KETERANGAN</span>
+    </button>
+  </header>
+
+  <!-- ============ BODY ============ -->
+  <div class="body">
+
+    <!-- --- KAMERA LIVE --- -->
+    <section class="cam-panel">
+      <div class="cam-tags">
+        <span class="chip chip-live">LIVE CAM</span>
+        <span class="chip chip-pass" id="camVerdictChip">PASS</span>
+        <span class="chip chip-ok" id="camDeteksiChip">DETEKSI OK</span>
+      </div>
+      <video id="cam" autoplay playsinline muted></video>
+      <div class="cam-placeholder" id="camPlaceholder">
+        <div class="cam-off-icon"></div>
+        <p>Kamera belum aktif</p>
+        <small>Tekan START untuk memulai inspeksi</small>
+      </div>
+      <div class="bbox-layer" id="bboxLayer"></div>
+    </section>
+
+    <!-- --- STATISTIK + KONTROL --- -->
+    <aside class="side-panel">
+
+      <div class="stat-card" data-tone="total">
+        <span class="stat-label">TOTAL</span>
+        <span class="stat-value" id="statTotal">1.284</span>
+      </div>
+      <div class="stat-card" data-tone="ok">
+        <span class="stat-label">OK</span>
+        <span class="stat-value" id="statOk">1.241</span>
+      </div>
+      <div class="stat-card" data-tone="ng">
+        <span class="stat-label">NG</span>
+        <span class="stat-value" id="statNg">43</span>
+      </div>
+
+      <div class="last-ng" id="lastNgCard">
+        <div class="last-ng-head">
+          <span class="warn-ico">&#9888;</span>
+          <span>LAST NG TIME</span>
+        </div>
+        <div class="last-ng-body">
+          <span class="last-ng-time" id="lastNgTime">14:31:02</span>
+          <span class="last-ng-type" id="lastNgType">SHORT MOLD</span>
+        </div>
+      </div>
+
+      <div class="controls">
+        <button class="ctrl-btn ctrl-start" id="btnStart" type="button">
+          <span class="ctrl-ico">&#9654;</span> START
+        </button>
+        <button class="ctrl-btn ctrl-stop" id="btnStop" type="button" disabled>
+          <span class="ctrl-ico">&#9632;</span> STOP
+        </button>
+        <button class="ctrl-btn ctrl-reset" id="btnReset" type="button">
+          <span class="ctrl-ico">&#8635;</span> RESET
+        </button>
+      </div>
+
+    </aside>
+  </div>
+
+  <!-- ============ FOOTER ============ -->
+  <footer class="footer">
+    <span class="footer-left">
+      <span id="footLine">LINE 03</span>
+      <span class="foot-dot">&bull;</span>
+      <span id="footShift">SHIFT A</span>
+    </span>
+    <span class="foot-sep"></span>
+    <span class="footer-right" id="clock">14:32:08</span>
+  </footer>
+
+</main>
+
+<!-- ============ MODAL KETERANGAN ============ -->
+<div class="modal-back" id="modalBack" aria-hidden="true">
+  <div class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <header class="modal-head">
+      <h2 id="modalTitle">KETERANGAN HASIL DETEKSI</h2>
+      <button class="modal-close" id="modalClose" type="button" aria-label="Tutup">&#10005;</button>
+    </header>
+    <div class="modal-body" id="modalBody">
+      <div class="detect-summary" id="detectSummary">
+        <div class="verdict-big pass" id="verdictBig">PASS</div>
+        <div class="verdict-meta">
+          <div><span>Part</span><b id="mPart">PLASTIC GEAR A-12</b></div>
+          <div><span>Waktu</span><b id="mTime">14:32:08</b></div>
+          <div><span>Confidence</span><b id="mConf">98.4%</b></div>
+          <div><span>Total Cacat</span><b id="mCount">0</b></div>
+        </div>
+      </div>
+      <table class="defect-table">
+        <thead>
+          <tr><th>Cacat</th><th>Kategori</th><th>Severity</th><th>Luas (%)</th><th>Conf</th><th>Aksi Operator</th></tr>
+        </thead>
+        <tbody id="defectRows">
+          <tr class="empty-row"><td colspan="6">Tidak ada cacat terdeteksi - part PASS</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>
+
+<script src="contract.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

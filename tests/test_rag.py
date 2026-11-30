@@ -80,10 +80,12 @@ assert all(not c.meta["sumber_belum_lengkap"] for c in chunks), "fixture diangga
 # --- 2. Kelas tanpa file -> chunk placeholder, bukan hilang --------------
 cov = kb_coverage()
 assert cov["short_shot"]["terisi"] > 0
-assert cov["burn_mark"]["terisi"] == 0, "kelas kosong harus 0 terisi"
+assert cov["minus_collar"]["terisi"] == 0, "kelas kosong harus 0 terisi"
 
 allc = load_all_knowledge()
-assert len(allc) == 12 + 11 * 8, f"12 fixture + 11 kelas x 8 placeholder, dapat {len(allc)}"
+from rag.kb import CLASS_META
+assert len(allc) == 12 + (len(CLASS_META) - 1) * 8, \
+    f"12 fixture + {len(CLASS_META)-1} kelas x 8 placeholder, dapat {len(allc)}"
 
 # --- 3. Hybrid search: isi nyata menang atas placeholder ----------------
 hs = HybridSearcher(use_dense=False)
@@ -101,12 +103,12 @@ assert all(h["class_name"] == "flash" for h in only)
 # --- 5. Verdict rule engine (kontrak taksonomi) -------------------------
 v_reject = decide([{"class_name": "short_shot", "confidence": 0.8, "area_pct": 1.0}])
 assert v_reject["verdict"] == "REJECT" and v_reject["score"] <= 49, v_reject
-v_accept = decide([{"class_name": "scratch", "confidence": 0.3, "area_pct": 0.2}])
+v_accept = decide([{"class_name": "silver_streak", "confidence": 0.3, "area_pct": 0.2}])
 assert v_accept["verdict"] == "ACCEPT", v_accept
 
 # --- 6. Laporan RAG tanpa LLM: jujur, tidak mengarang -------------------
 boxes = [{"class_name": "short_shot", "confidence": 0.8, "area_pct": 1.0},
-         {"class_name": "burn_mark", "confidence": 0.7, "area_pct": 0.4}]
+         {"class_name": "minus_collar", "confidence": 0.7, "area_pct": 0.4}]
 rep = build_inspection_report(boxes, decide(boxes))
 
 assert rep["llm_status"] == "unavailable", rep["llm"]
@@ -121,8 +123,8 @@ assert any("packing" in x.lower() for x in ss["tindakan_korektif"]), ss
 # kelas tanpa knowledge -> wajib masuk perlu_konfirmasi, bukan dikarang
 assert rep["sumber_belum_lengkap"] is True
 q = " ".join(x["pertanyaan"].lower() for x in rep["perlu_konfirmasi"])
-assert "burn_mark" in q, rep["perlu_konfirmasi"]
-assert all(not c["penyebab"] for c in rep["cacat"] if c["class_name"] == "burn_mark"), \
+assert "minus_collar" in q, rep["perlu_konfirmasi"]
+assert all(not c["penyebab"] for c in rep["cacat"] if c["class_name"] == "minus_collar"), \
     "kelas kosong tidak boleh punya penyebab karangan"
 
 # sitasi tersedia untuk diaudit
