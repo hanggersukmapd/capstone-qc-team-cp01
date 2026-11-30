@@ -242,8 +242,19 @@ Rifan adalah **titik tengah** pipeline: tanpa API yang stabil, dashboard Sukma t
 
 ## 11. Referensi
 
-- Jocher, G. et al. (2023). *Ultralytics YOLOv8*. GitHub.
-- Redmon, J. et al. (2016). You Only Look Once: Unified, Real-Time Object Detection. CVPR.
+Status verifikasi: lihat `proposals/referensi_terverifikasi.md`.
+
+**Model**
+- Oquab, M. et al. (2024). *DINOv2: Learning Robust Visual Features without Supervision*. arXiv:2304.07193. doi:10.48550/arXiv.2304.07193
+- Bhatt, P. M. et al. (2021). Image-Based Surface Defect Detection Using Deep Learning: A Review. *J. Comput. Inf. Sci. Eng.*, 21(4), 040801. doi:10.1115/1.4049535 — dasar klasifikasi vs deteksi
+- Redmon, J. et al. (2016). You Only Look Once. CVPR (baseline deteksi — metode lama, model utama diganti DINOv2)
+- EL Ghadoui, M. et al. (2024). Smart defect detection using transfer learning in injection molding. *Int. J. Adv. Manuf. Technol.*, 133, 625–639. doi:10.1007/s00170-024-13768-5
+
+**RAG & hybrid retrieval**
+- Lewis, P. et al. (2021). *Retrieval-Augmented Generation for Knowledge-Intensive NLP Tasks*. arXiv:2005.11401.
+- Cormack, G. V., Clarke, C. L. A., & Büttcher, S. (2009). Reciprocal Rank Fusion. *SIGIR '09*, 758–759. doi:10.1145/1571941.1572114
+
+**Keputusan / API**
+- Chen, T., & Guestrin, C. (2016). XGBoost: A Scalable Tree Boosting System. *ACM SIGKDD '16*, 785–794. doi:10.1145/2939672.2939785
 - FastAPI Documentation — https://fastapi.tiangolo.com
-- ONNX Runtime Documentation
-- ISO 20457:2018 — Acceptance conditions for moulded parts
+- ISO 20457:2026 — Acceptance conditions for moulded parts (edisi 2018 withdrawn, ganti 2026)

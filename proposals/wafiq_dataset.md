@@ -180,8 +180,13 @@ Karena itu pekerjaan ini **harus selesai lebih dulu** dan **harus stabil** (peru
 
 ## 12. Referensi
 
-- ISO 20457:2018 — *Plastics moulded parts — Tolerances and acceptance conditions*
+Status verifikasi: lihat `proposals/referensi_terverifikasi.md`.
+
+- ISO 20457:2026 — *Plastics moulded parts — Tolerances and acceptance conditions* (edisi 2018 sudah withdrawn, ganti 2026) — dasar OK vs cacat
 - Kazmer, D. (2007). *Injection Mold Design Engineering*. Hanser.
-- Ultralytics YOLOv8 Docs — Dataset format & training
-- Label Studio Docs — Object detection template
-- Cohen, J. (1960). A coefficient of agreement for nominal scales.
+- EL Ghadoui, M. et al. (2024). Smart defect detection using transfer learning in injection molding. *Int. J. Adv. Manuf. Technol.*, 133, 625–639. doi:10.1007/s00170-024-13768-5 — augmentasi di dataset kecil
+- Zhou, Z.-W. et al. (2023). Prediction of Short-Shot Defects in Injection Molding by Transfer Learning. *Applied Sciences*, 13(23), 12868. doi:10.3390/app132312868 — kelas short_shot
+- Ha, H., & Jeong, J. (2021). CNN-Based Defect Inspection for Injection Molding Using Edge Computing and Industrial IoT Systems. *Applied Sciences*, 11(14), 6378. doi:10.3390/app11146378 — akuisisi citra & augmentasi
+- Bhatt, P. M. et al. (2021). Image-Based Surface Defect Detection Using Deep Learning: A Review. *J. Comput. Inf. Sci. Eng.*, 21(4), 040801. doi:10.1115/1.4049535 — taksonomi cacat
+- Cohen, J. (1960). A coefficient of agreement for nominal scales — inter-annotator agreement
+- Label Studio Documentation — antarmuka anotasi

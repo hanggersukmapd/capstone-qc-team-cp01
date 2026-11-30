@@ -284,9 +284,13 @@ Tanpa dashboard, model dan dataset tidak terlihat oleh dosen/penguji. Ini pekerj
 
 ## 15. Referensi
 
-- Next.js 14 Documentation — App Router
-- shadcn/ui — Accessible component patterns
+Status verifikasi: lihat `proposals/referensi_terverifikasi.md`.
+
+- **ISO 9001:2026** — *Quality management systems — Requirements* (edisi 2015 sudah withdrawn, ganti 2026; terbit 16 Sep 2026) — dasar dokumentasi & rekaman mutu untuk format laporan audit-ready
+- **ISO 20457:2026** — *Plastics moulded parts — Tolerances and acceptance conditions* (edisi 2018 withdrawn) — dasar OK vs cacat di tampilan inspeksi
 - W3C WCAG 2.1 — Contrast & keyboard accessibility
-- Few, S. (2012). *Show Me the Numbers* — prinsip visualisasi data
-- Tufte, E. (2001). *The Visual Display of Quantitative Information*
-- ISO 9001:2015 — dokumentasi & rekaman mutu (dasar format laporan)
+- Few, S. (2012). *Show Me the Numbers: Designing Tables and Graphs to Enlighten* (2nd ed.). Analytics Press — desain tabel & grafik dashboard
+- Tufte, E. R. (2001). *The Visual Display of Quantitative Information* (2nd ed.). Graphics Press — data-ink ratio
+- Chen, T., & Guestrin, C. (2016). XGBoost: A Scalable Tree Boosting System. *ACM SIGKDD '16*, 785–794. doi:10.1145/2939672.2939785 — komponen keputusan/analitik
+- Lewis, P. et al. (2021). *Retrieval-Augmented Generation for Knowledge-Intensive NLP Tasks*. arXiv:2005.11401 — dasar penjelasan (explainability) berbasis retrieval
+- Cormack, G. V. et al. (2009). Reciprocal Rank Fusion. *SIGIR '09*, 758–759. doi:10.1145/1571941.1572114 — hybrid search di balik panel penjelasan

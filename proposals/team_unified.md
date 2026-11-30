@@ -243,10 +243,28 @@ WEEK 1          WEEK 2          WEEK 3          WEEK 4          WEEK 5
 
 ## 14. Referensi
 
-- ISO 20457:2018 — *Plastics moulded parts — Tolerances and acceptance conditions*
-- ISO 9001:2015 — *Quality management systems*
-- Jocher, G. et al. (2023). *Ultralytics YOLOv8*
-- Redmon, J. et al. (2016). YOLO. CVPR
-- FastAPI & Next.js 14 documentation
-- Cohen, J. (1960). A coefficient of agreement for nominal scales
-- Kazmer, D. (2007). *Injection Mold Design Engineering*
+Lengkap + status verifikasi: lihat `proposals/referensi_terverifikasi.md` (sumber kebenaran).
+
+**Model & deteksi cacat (DINOv2)**
+- Oquab, M. et al. (2024). *DINOv2: Learning Robust Visual Features without Supervision*. arXiv:2304.07193. doi:10.48550/arXiv.2304.07193
+- EL Ghadoui, M., Mouchtachi, A., & Majdoul, R. (2024). Smart defect detection using transfer learning in injection molding. *Int. J. Adv. Manuf. Technol.*, 133, 625–639. doi:10.1007/s00170-024-13768-5
+- Zhou, Z.-W. et al. (2023). Prediction of Short-Shot Defects in Injection Molding by Transfer Learning. *Applied Sciences*, 13(23), 12868. doi:10.3390/app132312868
+- Bovo, E. et al. (2026). Evaluation of different defect-inspection setups for injection molding parts. *Scientific Reports*, 16, 24057. doi:10.1038/s41598-026-52635-z
+- Bhatt, P. M. et al. (2021). Image-Based Surface Defect Detection Using Deep Learning: A Review. *J. Comput. Inf. Sci. Eng.*, 21(4), 040801. doi:10.1115/1.4049535
+- Redmon, J. et al. (2016). You Only Look Once. CVPR (baseline deteksi box — metode lama, dipertahankan pembanding)
+
+**RAG & hybrid retrieval**
+- Lewis, P. et al. (2021). *Retrieval-Augmented Generation for Knowledge-Intensive NLP Tasks*. arXiv:2005.11401.
+- Cormack, G. V., Clarke, C. L. A., & Büttcher, S. (2009). Reciprocal Rank Fusion Outperforms Condorcet and Individual Rank Learning Methods. *SIGIR '09*, 758–759. doi:10.1145/1571941.1572114
+
+**Keputusan / klasik ML**
+- Chen, T., & Guestrin, C. (2016). XGBoost: A Scalable Tree Boosting System. *ACM SIGKDD '16*, 785–794. doi:10.1145/2939672.2939785
+
+**Standar & visualisasi**
+- ISO 20457:2026 — *Plastics moulded parts — Tolerances and acceptance conditions* (ganti 2018 — sudah withdrawn)
+- ISO 9001:2026 — *Quality management systems* (ganti 2015 — sudah withdrawn)
+- Few, S. (2012). *Show Me the Numbers*. Analytics Press.
+- Tufte, E. R. (2001). *The Visual Display of Quantitative Information*. Graphics Press.
+- Cohen, J. (1960). A coefficient of agreement for nominal scales.
+- Kazmer, D. (2007). *Injection Mold Design Engineering*. Hanser.
+- FastAPI documentation
