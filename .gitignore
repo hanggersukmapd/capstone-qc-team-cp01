@@ -1,4 +1,3 @@
-# Python
 .venv/
 __pycache__/
 *.py[cod]
@@ -31,6 +30,14 @@ desktop.ini
 # File sementara Excel/Windows
 ~$*
 nul
+
+# Database runtime aplikasi (hasil deteksi, bukan sumber)
+app/data/*.db
+app/data/*.db-shm
+app/data/*.db-wal
+
+# Arsip lokal
+dist/
 
 # Aset lokal / debug — jangan di-push
 1795849714888.publer.com.mp4

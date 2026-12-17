@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Dashboard Inspeksi - Riwayat QC</title>
+<link rel="stylesheet" href="/styles.css" />
+<style>
+  body.dash { display: block; padding: 0; overflow-y: auto; }
+  .dash-wrap { max-width: 1180px; margin: 0 auto; padding: 26px 22px 60px; }
+  .dash-top { display: flex; align-items: flex-start; justify-content: space-between;
+              gap: 16px; flex-wrap: wrap; margin-bottom: 18px; }
+  .dash-title h1 { font-size: 22px; letter-spacing: .5px; margin: 0 0 4px; }
+  .dash-title p { margin: 0; font-size: 12.5px; color: var(--muted); }
+  .dash-actions { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+  .dash-actions select, .dash-actions a.btn {
+    background: var(--panel); color: var(--white); border: 1px solid rgba(244,249,255,.22);
+    border-radius: 8px; padding: 8px 12px; font-size: 13px; font-family: inherit;
+    text-decoration: none; cursor: pointer;
+  }
+  .dash-actions a.btn.primary { border-color: var(--cyan); color: var(--cyan); }
+  .dash-actions a.btn:hover { border-color: var(--cyan); }
+
+  .warn { border: 1px solid rgba(255,176,32,.5); background: rgba(255,176,32,.10);
+          border-radius: 10px; padding: 12px 14px; font-size: 12.5px; line-height: 1.5;
+          color: var(--white); margin-bottom: 18px; }
+  .warn b { color: #ffb020; }
+
+  .kpis { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+          gap: 12px; margin-bottom: 22px; }
+  .kpi { background: var(--panel); border: 1px solid rgba(244,249,255,.12);
+         border-radius: 12px; padding: 14px 16px; }
+  .kpi .lbl { font-size: 11px; letter-spacing: 1px; color: var(--muted); text-transform: uppercase; }
+  .kpi .val { font-size: 26px; font-weight: 700; margin-top: 6px; }
+  .kpi.ng .val { color: #ff5a5f; }
+  .kpi.ok .val { color: var(--ok); }
+
+  section.panel { background: var(--panel); border: 1px solid rgba(244,249,255,.12);
+                  border-radius: 12px; padding: 16px 18px; margin-bottom: 18px; }
+  section.panel h2 { font-size: 14px; letter-spacing: .6px; margin: 0 0 12px;
+                     text-transform: uppercase; color: var(--cyan); }
+
+  table.dt { width: 100%; border-collapse: collapse; font-size: 12.5px; }
+  table.dt th { text-align: left; font-size: 11px; letter-spacing: .6px; color: var(--muted);
+                text-transform: uppercase; padding: 7px 8px; border-bottom: 1px solid rgba(244,249,255,.16); }
+  table.dt td { padding: 8px; border-bottom: 1px solid rgba(244,249,255,.07); }
+  table.dt tr:hover td { background: rgba(0,180,216,.06); }
+  .pill { display: inline-block; padding: 2px 8px; border-radius: 999px; font-size: 11px; font-weight: 700; }
+  .pill.ACCEPT { background: rgba(46,204,113,.18); color: var(--ok); }
+  .pill.REVIEW { background: rgba(255,176,32,.18); color: #ffb020; }
+  .pill.REJECT { background: rgba(255,90,95,.18); color: #ff5a5f; }
+  .src { font-size: 11px; color: var(--muted); }
+  .empty { color: var(--muted); font-size: 13px; padding: 18px 8px; text-align: center; }
+  .bar-row { display: flex; align-items: center; gap: 10px; margin-bottom: 7px; font-size: 12.5px; }
+  .bar-row .nm { width: 130px; flex: 0 0 130px; }
+  .bar-row .bar { height: 9px; border-radius: 5px; background: var(--cyan); opacity: .8; }
+  .bar-row .num { color: var(--muted); font-size: 11.5px; }
+</style>
+</head>
+<body class="dash">
+<div class="dash-wrap">
+
+  <div class="dash-top">
+    <div class="dash-title">
+      <h1>Dashboard Inspeksi</h1>
+      <p id="meta">Memuat data...</p>
+    </div>
+    <div class="dash-actions">
+      <select id="days">
+        <option value="1">Hari ini</option>
+        <option value="7" selected>7 hari terakhir</option>
+        <option value="30">30 hari terakhir</option>
+        <option value="90">90 hari terakhir</option>
+      </select>
+      <select id="source">
+        <option value="all">Semua sumber data</option>
+        <option value="gt_demo">Hanya demo (gt_demo)</option>
+        <option value="model">Hanya model asli (audit)</option>
+      </select>
+      <a class="btn primary" href="/api/export.csv">&#11015; Ekspor CSV</a>
+      <a class="btn" href="/">&#8592; Kiosk</a>
+    </div>
+  </div>
+
+  <div class="warn" id="warn" hidden></div>
+
+  <div class="kpis" id="kpis"></div>
+
+  <section class="panel">
+    <h2>Riwayat inspeksi terbaru</h2>
+    <table class="dt">
+      <thead>
+        <tr><th>Waktu</th><th>Verdict</th><th>Skor</th><th>Cacat</th><th>Sumber</th></tr>
+      </thead>
+      <tbody id="recent"></tbody>
+    </table>
+  </section>
+
+  <section class="panel">
+    <h2>Jenis cacat</h2>
+    <div id="classes"></div>
+  </section>
+
+</div>
+
+<script>
+const $ = (id) => document.getElementById(id);
+const CLASS_LABEL = {
+  short_shot: "Short Shot", flash: "Flash", silver_streak: "Silver Streak",
+  filter_media_over: "Filter Media Over", minus_collar: "Minus Collar",
+};
+const SRC_LABEL = {
+  gt_demo: "demo (label asli)", model: "model", mock: "mock", upload: "upload",
+};
+
+function fmt(n) { return (n ?? 0).toLocaleString("id-ID"); }
+
+async function load() {
+  const days = $("days").value;
+  const source = $("source").value;
+  $("meta").textContent = "Memuat...";
+  let d;
+  try {
+    const r = await fetch(`/api/dashboard?days=${days}&source=${source}`);
+    if (!r.ok) throw new Error("HTTP " + r.status);
+    d = await r.json();
+  } catch (e) {
+    $("meta").textContent = "Gagal memuat: " + e.message;
+    return;
+  }
+
+  $("meta").textContent =
+    `${d.part} \u2022 diperbarui ${d.generated_at.replace("T", " ")} \u2022 jendela ${d.window_days} hari`;
+
+  // Peringatan sumber data: dashboard ini bukan bukti kinerja model bila
+  // isinya mayoritas data demo.
+  const bySrc = d.by_source || {};
+  const nDemo = bySrc.gt_demo || 0;
+  const nModel = (bySrc.model || 0) + (bySrc.upload || 0);
+  const warn = $("warn");
+  if (source === "model") {
+    warn.hidden = false;
+    warn.innerHTML =
+      `<b>Mode audit:</b> hanya menampilkan deteksi dari model asli. ` +
+      `Saat ini <b>${fmt(nModel)}</b> baris. ` +
+      `(Data demo ${fmt(nDemo)} baris disembunyikan.)`;
+  } else if (nDemo > 0) {
+    warn.hidden = false;
+    warn.innerHTML =
+      `<b>Perhatian:</b> ${fmt(nDemo)} baris berasal dari <b>mode demo</b> ` +
+      `(label asli dataset, bukan prediksi model). ` +
+      `Baris model asli: <b>${fmt(nModel)}</b>. ` +
+      `Untuk klaim kinerja model, pilih filter "Hanya model asli (audit)".`;
+  } else {
+    warn.hidden = true;
+  }
+
+  const k = d.kpi;
+  $("kpis").innerHTML = `
+    <div class="kpi"><div class="lbl">Total inspeksi</div><div class="val">${fmt(k.total)}</div></div>
+    <div class="kpi ng"><div class="lbl">NG (cacat)</div><div class="val">${fmt(k.ng)}</div></div>
+    <div class="kpi ok"><div class="lbl">OK (lolos)</div><div class="val">${fmt(k.ok)}</div></div>
+    <div class="kpi"><div class="lbl">NG rate</div><div class="val">${k.ng_rate}%</div></div>
+    <div class="kpi"><div class="lbl">Inspeksi hari ini</div><div class="val">${fmt(k.today_total)}</div></div>
+  `;
+
+  const rows = d.recent || [];
+  $("recent").innerHTML = rows.length
+    ? rows.map((r) => `
+        <tr>
+          <td>${(r.ts || "").replace("T", " ")}</td>
+          <td><span class="pill ${r.verdict}">${r.verdict}</span></td>
+          <td>${r.score ?? "-"}</td>
+          <td>${r.classes ? r.classes.split(",").map((c) => CLASS_LABEL[c] || c).join(", ") : "\u2014"}</td>
+          <td class="src">${SRC_LABEL[r.source] || r.source}</td>
+        </tr>`).join("")
+    : '<tr><td colspan="5" class="empty">Belum ada data. Jalankan beberapa inspeksi dulu.</td></tr>';
+
+  const cls = d.classes || [];
+  const max = Math.max(1, ...cls.map((c) => c.n));
+  $("classes").innerHTML = cls.length
+    ? cls.map((c) => `
+        <div class="bar-row">
+          <span class="nm">${CLASS_LABEL[c.class_name] || c.class_name}</span>
+          <span class="bar" style="width:${Math.round((c.n / max) * 320)}px"></span>
+          <span class="num">${c.n}\u00d7</span>
+        </div>`).join("")
+    : '<div class="empty">Belum ada cacat tercatat pada jendela ini.</div>';
+}
+
+$("days").addEventListener("change", load);
+$("source").addEventListener("change", load);
+load();
+setInterval(load, 15000);
+</script>
+</body>
+</html>
