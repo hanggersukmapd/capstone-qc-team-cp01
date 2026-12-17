@@ -1,4 +1,8 @@
-# Dataset config YOLO — diisi Wafiq, dipakai Rifan.
+# Dataset config — diisi Wafiq, dipakai Rifan.
+# Catatan 17 Des 2026: konfigurasi ini warisan rencana deteksi bbox YOLO.
+# Sistem aktif memakai DINOv2-seg dengan label image-level per folder;
+# berkas ini belum dipakai pipeline mana pun. Jangan dihapus sebelum
+# keputusan scope final (lihat docs/KOREKSI_YOLO_DAN_SCOPE_20261217.md).
 # path relatif terhadap lokasi file ini saat training dijalankan,
 # atau override dengan `--data <abs path>`.
 path: ../../data/annotated
@@ -6,10 +10,9 @@ train: images/train
 val: images/val
 test: images/test
 
-nc: 5
+nc: 4
 names:
   0: short_shot
   1: flash
-  2: silver_streak
-  3: filter_media_over
-  4: minus_collar
+  2: filter_media_over
+  3: minus_collar

@@ -1,0 +1,414 @@
+{
+ "10.1115/1.4049535": {
+  "title": "Image-Based Surface Defect Detection Using Deep Learning: A Review",
+  "ct": "Journal of Computing and Information Science in Engineering",
+  "v": "21",
+  "i": "4",
+  "p": null,
+  "art": "040801",
+  "y": 2021,
+  "au": [
+   [
+    "Bhatt",
+    "Prahar M."
+   ],
+   [
+    "Malhan",
+    "Rishi K."
+   ],
+   [
+    "Rajendran",
+    "Pradeep"
+   ],
+   [
+    "Shah",
+    "Brual C."
+   ],
+   [
+    "Thakar",
+    "Shantanu"
+   ],
+   [
+    "Yoon",
+    "Yeo Jung"
+   ],
+   [
+    "Gupta",
+    "Satyandra K."
+   ]
+  ],
+  "type": "journal-article"
+ },
+ "10.1038/s41598-026-52635-z": {
+  "title": "Evaluation of different defect-inspection setups for injection molding parts based on the deep learning method",
+  "ct": "Scientific Reports",
+  "v": "16",
+  "i": "1",
+  "p": null,
+  "art": "24057",
+  "y": 2026,
+  "au": [
+   [
+    "Bovo",
+    "Enrico"
+   ],
+   [
+    "Wang",
+    "Xi Vincent"
+   ],
+   [
+    "Lucchetta",
+    "Giovanni"
+   ],
+   [
+    "Wang",
+    "Lihui"
+   ]
+  ],
+  "type": "journal-article"
+ },
+ "10.1145/2939672.2939785": {
+  "title": "XGBoost",
+  "ct": "Proceedings of the 22nd ACM SIGKDD International Conference on Knowledge Discovery and Data Mining",
+  "v": null,
+  "i": null,
+  "p": "785-794",
+  "art": null,
+  "y": 2016,
+  "au": [
+   [
+    "Chen",
+    "Tianqi"
+   ],
+   [
+    "Guestrin",
+    "Carlos"
+   ]
+  ],
+  "type": "proceedings-article"
+ },
+ "10.1145/1571941.1572114": {
+  "title": "Reciprocal rank fusion outperforms condorcet and individual rank learning methods",
+  "ct": "Proceedings of the 32nd international ACM SIGIR conference on Research and development in information retrieval",
+  "v": null,
+  "i": null,
+  "p": "758-759",
+  "art": null,
+  "y": 2009,
+  "au": [
+   [
+    "Cormack",
+    "Gordon V."
+   ],
+   [
+    "Clarke",
+    "Charles L A"
+   ],
+   [
+    "Buettcher",
+    "Stefan"
+   ]
+  ],
+  "type": "proceedings-article"
+ },
+ "10.1007/s00170-024-13768-5": {
+  "title": "Smart defect detection using transfer learning in injection molding: a comparative exploration study of deep learning architectures",
+  "ct": "The International Journal of Advanced Manufacturing Technology",
+  "v": "133",
+  "i": "1-2",
+  "p": "625-639",
+  "art": null,
+  "y": 2024,
+  "au": [
+   [
+    "EL Ghadoui",
+    "Mohamed"
+   ],
+   [
+    "Mouchtachi",
+    "Ahmed"
+   ],
+   [
+    "Majdoul",
+    "Radouane"
+   ]
+  ],
+  "type": "journal-article"
+ },
+ "10.3390/app11146378": {
+  "title": "CNN-Based Defect Inspection for Injection Molding Using Edge Computing and Industrial IoT Systems",
+  "ct": "Applied Sciences",
+  "v": "11",
+  "i": "14",
+  "p": "6378",
+  "art": null,
+  "y": 2021,
+  "au": [
+   [
+    "Ha",
+    "Hyeonjong"
+   ],
+   [
+    "Jeong",
+    "Jongpil"
+   ]
+  ],
+  "type": "journal-article"
+ },
+ "10.3390/s25216504": {
+  "title": "YOLOv8n-GSS-Based Surface Defect Detection Method of Bearing Ring",
+  "ct": "Sensors",
+  "v": "25",
+  "i": "21",
+  "p": "6504",
+  "art": null,
+  "y": 2025,
+  "au": [
+   [
+    "Liang",
+    "Shijun"
+   ],
+   [
+    "Xu",
+    "Haitao"
+   ],
+   [
+    "Liu",
+    "Jingyu"
+   ],
+   [
+    "Li",
+    "Junfeng"
+   ],
+   [
+    "Pan",
+    "Haipeng"
+   ]
+  ],
+  "type": "journal-article"
+ },
+ "10.3390/su142114280": {
+  "title": "A Novel Method of Fault Diagnosis for Injection Molding Systems Based on Improved VGG16 and Machine Vision",
+  "ct": "Sustainability",
+  "v": "14",
+  "i": "21",
+  "p": "14280",
+  "art": null,
+  "y": 2022,
+  "au": [
+   [
+    "Hu",
+    "Zhicheng"
+   ],
+   [
+    "Yin",
+    "Zhengjie"
+   ],
+   [
+    "Qin",
+    "Ling"
+   ],
+   [
+    "Xu",
+    "Fengxiang"
+   ]
+  ],
+  "type": "journal-article"
+ },
+ "10.1109/ACCESS.2021.3115665": {
+  "title": "A Multimodal Deep Learning-Based Fault Detection Model for a Plastic Injection Molding Process",
+  "ct": "IEEE Access",
+  "v": "9",
+  "i": null,
+  "p": "132455-132467",
+  "art": null,
+  "y": 2021,
+  "au": [
+   [
+    "Kim",
+    "Gyeongho"
+   ],
+   [
+    "Choi",
+    "Jae Gyeong"
+   ],
+   [
+    "Ku",
+    "Minjoo"
+   ],
+   [
+    "Cho",
+    "Hyewon"
+   ],
+   [
+    "Lim",
+    "Sunghoon"
+   ]
+  ],
+  "type": "journal-article"
+ },
+ "10.1109/CVPR.2016.91": {
+  "title": "You Only Look Once: Unified, Real-Time Object Detection",
+  "ct": "2016 IEEE Conference on Computer Vision and Pattern Recognition (CVPR)",
+  "v": null,
+  "i": null,
+  "p": "779-788",
+  "art": null,
+  "y": 2016,
+  "au": [
+   [
+    "Redmon",
+    "Joseph"
+   ],
+   [
+    "Divvala",
+    "Santosh"
+   ],
+   [
+    "Girshick",
+    "Ross"
+   ],
+   [
+    "Farhadi",
+    "Ali"
+   ]
+  ],
+  "type": "proceedings-article"
+ },
+ "10.3390/s24144660": {
+  "title": "Intelligent Inspection Method and System of Plastic Gear Surface Defects Based on Adaptive Sample Weighting Deep Learning Model",
+  "ct": "Sensors",
+  "v": "24",
+  "i": "14",
+  "p": "4660",
+  "art": null,
+  "y": 2024,
+  "au": [
+   [
+    "Shi",
+    "Zhaoyao"
+   ],
+   [
+    "Fang",
+    "Yiming"
+   ],
+   [
+    "Song",
+    "Huixu"
+   ]
+  ],
+  "type": "journal-article"
+ },
+ "10.3390/app14177913": {
+  "title": "FSNB-YOLOV8: Improvement of Object Detection Model for Surface Defects Inspection in Online Industrial Systems",
+  "ct": "Applied Sciences",
+  "v": "14",
+  "i": "17",
+  "p": "7913",
+  "art": null,
+  "y": 2024,
+  "au": [
+   [
+    "Li",
+    "Jun"
+   ],
+   [
+    "Wu",
+    "Jinglei"
+   ],
+   [
+    "Shao",
+    "Yanhua"
+   ]
+  ],
+  "type": "journal-article"
+ },
+ "10.51903/juritek.v2i3.364": {
+  "title": "SISTEM INSPEKSI PERMUKAAN BAJA BERBASIS DEEP LEARNING MENGGUNAKAN METODE ANCHOR-FREE",
+  "ct": "Jurnal Ilmiah Teknik Mesin, Elektro dan Komputer",
+  "v": "2",
+  "i": "3",
+  "p": "184-190",
+  "art": null,
+  "y": 2022,
+  "au": [
+   [
+    "Yuliyanto",
+    "Singgih"
+   ],
+   [
+    "Nurinda Fadhilah Amani",
+    ""
+   ],
+   [
+    "Fityanul Akhyar",
+    ""
+   ],
+   [
+    "Koredianto Usman",
+    ""
+   ]
+  ],
+  "type": "journal-article"
+ },
+ "10.1038/s41598-024-81430-x": {
+  "title": "Research on injection molded parts defect detection algorithm based on multiplicative feature fusion and improved attention mechanism",
+  "ct": "Scientific Reports",
+  "v": "14",
+  "i": "1",
+  "p": null,
+  "art": "30864",
+  "y": 2024,
+  "au": [
+   [
+    "Zhang",
+    "Rongnan"
+   ],
+   [
+    "Li",
+    "Yang"
+   ],
+   [
+    "Guan",
+    "Zhiguang"
+   ]
+  ],
+  "type": "journal-article"
+ },
+ "10.3390/app132312868": {
+  "title": "Prediction of Short-Shot Defects in Injection Molding by Transfer Learning",
+  "ct": "Applied Sciences",
+  "v": "13",
+  "i": "23",
+  "p": "12868",
+  "art": null,
+  "y": 2023,
+  "au": [
+   [
+    "Zhou",
+    "Zhe-Wei"
+   ],
+   [
+    "Yang",
+    "Hui-Ya"
+   ],
+   [
+    "Xu",
+    "Bei-Xiu"
+   ],
+   [
+    "Ting",
+    "Yu-Hung"
+   ],
+   [
+    "Chen",
+    "Shia-Chung"
+   ],
+   [
+    "Jong",
+    "Wen-Ren"
+   ]
+  ],
+  "type": "journal-article"
+ }
+}

@@ -491,7 +491,6 @@ const GT = {
 const CLASS_LABEL_UI = {
   short_shot: "Short Shot",
   flash: "Flash",
-  silver_streak: "Silver Streak",
   filter_media_over: "Filter Media Over",
   minus_collar: "Minus Collar",
   OK: "OK (tidak cacat)",

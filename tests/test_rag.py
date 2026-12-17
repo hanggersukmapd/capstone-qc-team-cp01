@@ -103,7 +103,8 @@ assert all(h["class_name"] == "flash" for h in only)
 # --- 5. Verdict rule engine (kontrak taksonomi) -------------------------
 v_reject = decide([{"class_name": "short_shot", "confidence": 0.8, "area_pct": 1.0}])
 assert v_reject["verdict"] == "REJECT" and v_reject["score"] <= 49, v_reject
-v_accept = decide([{"class_name": "silver_streak", "confidence": 0.3, "area_pct": 0.2}])
+# tanpa cacat -> ACCEPT
+v_accept = decide([])
 assert v_accept["verdict"] == "ACCEPT", v_accept
 
 # --- 6. Laporan RAG tanpa LLM: jujur, tidak mengarang -------------------

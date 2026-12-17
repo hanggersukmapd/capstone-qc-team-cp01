@@ -1,0 +1,25 @@
+layers=(3, 6, 9, 12) rev(0, 0, 0) | NG_minus=0.00 OK=0.00
+layers=(3, 6, 9, 12) rev(0, 0, 1) | NG_minus=0.84 OK=1.60
+layers=(3, 6, 9, 12) rev(0, 1, 0) | NG_minus=25.03 OK=26.56
+layers=(3, 6, 9, 12) rev(0, 1, 1) | NG_minus=0.29 OK=0.19
+layers=(3, 6, 9, 12) rev(1, 0, 0) | NG_minus=0.00 OK=0.00
+layers=(3, 6, 9, 12) rev(1, 0, 1) | NG_minus=18.44 OK=20.73
+layers=(3, 6, 9, 12) rev(1, 1, 0) | NG_minus=1.03 OK=0.52
+layers=(3, 6, 9, 12) rev(1, 1, 1) | NG_minus=0.05 OK=0.02
+layers=(2, 5, 8, 11) rev(0, 0, 0) | NG_minus=0.00 OK=0.00
+layers=(2, 5, 8, 11) rev(0, 0, 1) | NG_minus=0.91 OK=1.61
+layers=(2, 5, 8, 11) rev(0, 1, 0) | NG_minus=23.87 OK=25.70
+layers=(2, 5, 8, 11) rev(0, 1, 1) | NG_minus=0.19 OK=0.13
+layers=(2, 5, 8, 11) rev(1, 0, 0) | NG_minus=0.00 OK=0.00
+layers=(2, 5, 8, 11) rev(1, 0, 1) | NG_minus=16.86 OK=17.73
+layers=(2, 5, 8, 11) rev(1, 1, 0) | NG_minus=0.83 OK=0.29
+layers=(2, 5, 8, 11) rev(1, 1, 1) | NG_minus=0.05 OK=0.02
+layers=(1, 4, 8, 12) rev(0, 0, 0) | NG_minus=0.00 OK=0.00
+layers=(1, 4, 8, 12) rev(0, 0, 1) | NG_minus=0.84 OK=1.60
+layers=(1, 4, 8, 12) rev(0, 1, 0) | NG_minus=25.05 OK=26.58
+layers=(1, 4, 8, 12) rev(0, 1, 1) | NG_minus=0.29 OK=0.19
+layers=(1, 4, 8, 12) rev(1, 0, 0) | NG_minus=0.00 OK=0.00
+layers=(1, 4, 8, 12) rev(1, 0, 1) | NG_minus=18.35 OK=20.67
+layers=(1, 4, 8, 12) rev(1, 1, 0) | NG_minus=1.04 OK=0.51
+layers=(1, 4, 8, 12) rev(1, 1, 1) | NG_minus=0.05 OK=0.02
+DONE

@@ -28,9 +28,8 @@ TODO_MARK = "<!-- TODO -->"
 CLASS_META = {
     "short_shot":       {"kode": "D1", "kategori": "Dimensional", "severity": "kritis"},
     "flash":            {"kode": "D2", "kategori": "Dimensional", "severity": "mayor"},
-    "silver_streak":    {"kode": "D3", "kategori": "Surface",     "severity": "minor"},
-    "filter_media_over":{"kode": "D4", "kategori": "Dimensional", "severity": "mayor"},
-    "minus_collar":     {"kode": "D5", "kategori": "Dimensional", "severity": "kritis"},
+    "filter_media_over":{"kode": "D3", "kategori": "Dimensional", "severity": "mayor"},
+    "minus_collar":     {"kode": "D4", "kategori": "Dimensional", "severity": "kritis"},
 }
 
 
@@ -93,7 +92,7 @@ def parse_knowledge_file(class_name: str) -> List[KBChunk]:
 
 
 def load_all_knowledge() -> List[KBChunk]:
-    """Load semua 12 file knowledge → list KBChunk."""
+    """Load file knowledge untuk semua kelas di CLASS_META → list KBChunk."""
     out: List[KBChunk] = []
     for class_name in CLASS_META:
         out.extend(parse_knowledge_file(class_name))

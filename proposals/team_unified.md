@@ -1,5 +1,12 @@
 # PROPOSAL GABUNGAN (TIM) — Explainable Quality Control & Smart Manufacturing Dashboard for Plastic Injection Molding
 
+> **USANG — jangan dipakai sebagai acuan (17 Des 2026).**
+> Dokumen ini ditulis sebelum pivot metode ke DINOv2 + mesin aturan + RAG.
+> Isinya masih menyebut YOLO sebagai metode dan 12 kelas sebagai taksonomi.
+> Acuan yang berlaku: `docs/FAKTA_PROJECT.md`, `docs/defect_taxonomy.md`,
+> dan `proposals/guide_captsone/PROPOSAL_PENELITIAN_..._rev3.docx`.
+> Alasan: `docs/KOREKSI_YOLO_DAN_SCOPE_20261217.md`.
+
 **Tim:** Wafiq · Sukma · Rifan
 **Mata Kuliah:** Capstone 3
 **Durasi:** 5 minggu

@@ -25,17 +25,22 @@ Satu file markdown per kelas cacat. Nama file = `class_name` di `src/shared/cons
 | `## Keputusan` | ACCEPT / REVIEW / REJECT dan alasan (rujuk `docs/defect_taxonomy.md`) |
 | `## Referensi` | Sumber (buku, ISO, SOP pabrik) |
 
-## Daftar file (12 kelas)
+## Kelas aktif — 4 cacat (scope 1 part UPPR-CVR LWR-CVR, 17 Des 2026)
+
+File yang diindeks `src/rag/kb.py` (`CLASS_META`):
 
 - short_shot.md (D1, kritis)
 - flash.md (D2, mayor)
-- warpage.md (D3, mayor)
-- flow_mark.md (S1, minor)
-- silver_streak.md (S2, minor)
-- sink_mark.md (S3, minor)
-- weld_line.md (S4, minor)
-- scratch.md (S5, minor)
-- burn_mark.md (M1, kritis)
-- color_deviation.md (M2, mayor)
-- darkspot.md (C1, mayor)
-- foreign_particle.md (C2, kritis)
+- filter_media_over.md (D3, mayor)
+- minus_collar.md (D4, kritis)
+
+## Arsip — tidak diindeks
+
+Sisa taksonomi draft 12 kelas. File tetap ada di disk sebagai bahan rujukan,
+tapi `CLASS_META` tidak memuatnya, jadi tidak masuk hasil retrieval:
+
+- warpage.md, flow_mark.md, silver_streak.md, sink_mark.md, weld_line.md,
+  scratch.md, burn_mark.md, color_deviation.md, darkspot.md, foreign_particle.md
+
+`silver_streak` keluar dari taksonomi karena hanya ada di part GRILLE (di luar
+scope) dan folder `NG - SILVER` di UPPR-CVR kosong.

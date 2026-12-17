@@ -1,0 +1,193 @@
+ALUR SISTEM QC INSPEKSI CACAT — PENJELASAN UNTUK ORANG AWAM
+================================================================
+Proyek : capstone-qc-team
+Ditulis: 2 Desember 2026
+Untuk  : Sukma (tim UI/UX + olah data + narasi Bab I-III)
+Catatan: semua rujukan file di bawah adalah kondisi repo saat file ini ditulis.
+
+
+1. APA YANG SEDANG KITA BANGUN
+----------------------------------------------------------------
+Sistem pemeriksa cacat produk plastik (injection molding).
+
+Cara kerjanya: operator menaruh part di bawah kamera, sistem melihat
+fotonya, lalu memutuskan "part ini OK" atau "part ini NG (cacat)",
+lengkap dengan alasan dan saran perbaikan.
+
+PENTING — bedanya dengan skripsi sejenis:
+Sistem ini TIDAK menggambar kotak di gambar (deteksi objek).
+Sistem ini menjawab satu pertanyaan: "foto ini termasuk kelas cacat apa?"
+Namanya KLASIFIKASI.
+
+Itulah sebabnya pendekatan pindah dari YOLOv8 ke DINOv2.
+YOLOv8 dirancang untuk menggambar kotak. DINOv2 dirancang untuk
+memahami isi gambar secara keseluruhan. Untuk pertanyaan "ini cacat
+apa?", DINOv2 lebih tepat.
+
+Konsekuensi untuk penulisan Bab III: jangan pakai istilah "deteksi
+bounding box" atau "mAP". Metrik kita: akurasi, presisi, recall, F1.
+
+
+2. ALUR DARI FOTO SAMPAI KEPUTUSAN
+----------------------------------------------------------------
+Bayangkan stasiun kerja berurutan. Satu foto berjalan dari stasiun 1
+ke stasiun terakhir.
+
+STASIUN 1 — FOTO MASUK
+Operator mengambil foto part lewat kamera kiosk.
+Status: ADA.
+Lokasi: RAW_IMAGE_PARTS/PARTS/
+        - PART UPPR-CVR LWR-CVR  =  920 foto   <-- scope penelitian
+        - GRILLE ROOM VENT ASSY  = 1314 foto   <-- diarsip, tidak diindeks
+        Total scope = 920 foto
+
+STASIUN 2 — FOTO DIBERI LABEL (DIAJARI)
+Setiap foto diberi tahu isinya: "ini cacat short_shot", "ini OK", dst.
+Ada 5 label: 4 jenis cacat + 1 OK.
+Komposisi: 555 foto NG (cacat) + 365 foto OK = 920 foto.
+
+Kelas cacat final (scope 1 part, 17 Des 2026):
+  D1 short_shot        92   Dimensional  kritis
+  D2 flash             161  Dimensional  mayor
+  D3 filter_media_over 67   Dimensional  mayor
+  D4 minus_collar      235  Dimensional  kritis
+
+Status: ADA.
+Lokasi: src/ml/data.yaml dan src/shared/constants.py
+        (dua file ini WAJIB selalu identik angkanya)
+
+STASIUN 3 — MODEL DILATIH   <-- BAGIAN YANG DITUNGGU DARI RIFAN
+Model DINOv2 disuapi 920 foto berlabel tadi. Setelah belajar, model
+bisa menebak label foto yang belum pernah ia lihat.
+
+Keluaran model: daftar tebakan. Contoh bentuknya:
+  "short_shot, keyakinan 82%, luas cacat 1.4% dari area foto"
+
+Status: BELUM ADA. Checkpoint yang ada masih degenerate dan baru
+mengenal 3 kelas (short_shot, flash, minus_collar).
+Ini satu-satunya penghambat proyek saat ini.
+
+STASIUN 4 — MODEL DIPAKAI MENEBAK FOTO BARU
+Operator menaruh part baru -> foto -> model menjawab: kelas cacat apa,
+seberapa yakin, dan berapa persen luas cacatnya.
+
+Status: kode API SUDAH SIAP, modelnya belum.
+Lokasi: src/backend/app/main.py
+Endpoint /api/detect sengaja menjawab error 501 ("belum aktif") selama
+model belum ada. Ini bukan bug. Ini sengaja: lebih baik jujur bilang
+belum ada daripada mengarang hasil.
+
+STASIUN 5 — TEBAKAN DIUBAH JADI KEPUTUSAN
+Bagian ini BUKAN AI. Ini aturan hitung biasa, namanya decide().
+Lokasi: src/shared/constants.py
+
+Logikanya sederhana:
+  - ada cacat kritis (short_shot / minus_collar)  -> REJECT
+  - luas cacat >= 2% dari area foto               -> REJECT
+  - ada cacat mayor (flash / filter_media_over)   -> REVIEW (periksa manual)
+  - tidak ada cacat sama sekali                   -> ACCEPT, skor 100
+
+Keluaran: skor 0-100 + putusan ACCEPT / REVIEW / REJECT.
+
+Status: SELESAI dan sudah ada tes otomatis di dalam file itu sendiri.
+Cara memverifikasi: python src/shared/constants.py
+Harus keluar: "shared/constants.py: semua assert lulus"
+
+STASIUN 6 — SISTEM MENJELASKAN KENAPA
+Ini bagian RAG (Retrieval Augmented Generation).
+Sistem membuka "buku panduan" internal dulu: apa penyebab cacat ini,
+parameter mesin mana yang harus dicek, tindakan perbaikan apa.
+Setelah itu baru dirangkum jadi laporan bahasa manusia.
+
+Prinsip anti-halusinasi (penting untuk Bab III):
+  - LLM hanya boleh memakai isi panduan yang diberikan.
+  - Kalau informasinya tidak ada di panduan, sistem TIDAK mengarang.
+    Sistem menuliskannya sebagai pertanyaan di bagian "perlu_konfirmasi".
+  - Kalau LLM lokal (Ollama) sedang mati, laporan tetap dibuat dari
+    hasil pencarian panduan saja, tanpa teks karangan.
+
+Status: SELESAI.
+Lokasi: src/rag/kb.py, src/rag/hybrid.py, src/rag/rag.py
+Sudah tersambung ke API di src/backend/app/main.py
+
+STASIUN 7 — LAPORAN TAMPIL DI LAYAR
+Laporan tadi ditampilkan di layar kiosk untuk operator.
+Status: SELESAI.
+Lokasi: src/frontend-uiux/ (index.html, styles.css, app.js, contract.js)
+Ini HTML/CSS/JS statis, tanpa framework, jadi ringan di perangkat kiosk.
+
+
+3. JADI KITA MENUNGGU APA PERSISNYA
+----------------------------------------------------------------
+Cuma SATU hal: file model hasil latihan dari Rifan.
+
+Biasanya berupa model.pt atau model.pth, ditambah satu skrip/fungsi
+yang menerima gambar lalu mengembalikan daftar tebakan.
+
+Bentuk tebakan yang dibutuhkan SUDAH DIKUNCI di kode. Tiap tebakan
+harus berisi 3 hal:
+  class_name : nama kelas, salah satu dari 4 kelas di atas
+  confidence : angka 0.0 sampai 1.0 (seberapa yakin)
+  area_pct   : luas cacat dalam persen area foto
+
+Selama Rifan mengembalikan 3 angka itu, sistem langsung nyambung
+tanpa perlu ubah apa pun.
+Kalau format keluarannya beda, cukup tambah satu fungsi penerjemah
+kecil. Tidak perlu bongkar sistem.
+
+Checklist pertanyaan untuk Rifan:
+  [ ] File modelnya apa dan di mana?
+  [ ] Cara memakainya bagaimana (skrip atau fungsi apa)?
+  [ ] Akurasi, presisi, recall, F1 di data uji berapa?
+  [ ] Data uji yang dipakai mana (jangan data latih)?
+  [ ] Butuh GPU atau cukup CPU?
+  [ ] Waktu proses per gambar berapa detik?
+
+
+4. YANG BISA DIKERJAKAN SEKARANG TANPA MENUNGGU RIFAN
+----------------------------------------------------------------
+Lima dari enam stasiun sudah jalan. Tiga hal yang bisa langsung dipakai:
+
+A. DEMO ALUR LENGKAP (untuk presentasi)
+   Jalankan backend dengan DEMO_MODE=1.
+   Endpoint /api/detect akan memberi tebakan PALSU, tapi setiap respons
+   diberi tanda "mock": true dan catatan bahwa itu bukan keluaran model.
+   Gunanya: kiosk bisa didemokan ujung ke ujung.
+   Kalimat jujur untuk dosen: "ini simulasi alur, model asli menyusul".
+
+B. DEMO STASIUN 5 DAN 6 (ini 100% nyata, bukan palsu)
+   Kirim tebakan manual ke POST /api/inspection/report.
+   Keluar skor + putusan + laporan RAG sungguhan dari panduan.
+   Bagian ini tidak menunggu model sama sekali.
+
+C. TULIS BAB III SEKARANG
+   Alurnya sudah pasti dan tidak akan berubah saat model datang.
+   Yang perlu ditulis: arsitektur stasiun di atas, kontrak data
+   (class_name, confidence, area_pct), dan aturan keputusan di stasiun 5.
+
+
+5. ISTILAH ASING, VERSI AWAM
+----------------------------------------------------------------
+DINOv2      = mesin penglihatan yang sudah pintar dari pabriknya.
+              Kita hanya mengajari dia membedakan 5 jenis kondisi part.
+              Bukan membangun dari nol.
+Embedding   = mengubah foto menjadi deretan angka, supaya komputer bisa
+              membandingkan foto secara matematis (mirip sidik jari foto).
+RAG         = sistem membuka buku panduan dulu sebelum menjawab,
+              supaya jawabannya berdasar panduan, bukan karangan.
+Ollama      = program yang menjalankan AI di komputer sendiri, tanpa
+              internet, jadi data pabrik tidak keluar.
+Kiosk       = layar + kamera di lantai produksi, tempat operator
+              memakai sistemnya.
+NG / OK     = Not Good (cacat) / lolos kualitas.
+Kritis / mayor / minor = tingkat bahaya cacat, menentukan putusan akhir.
+
+
+6. RINGKASAN SATU PARAGRAF
+----------------------------------------------------------------
+Foto part diambil kamera (stasiun 1), sudah punya label (stasiun 2),
+lalu ditebak oleh model DINOv2 (stasiun 3-4, masih ditunggu dari Rifan),
+tebakannya diubah jadi putusan ACCEPT/REVIEW/REJECT pakai aturan tetap
+(stasiun 5, sudah selesai), lalu sistem menuliskan alasan dan saran
+perbaikan berdasarkan panduan internal (stasiun 6, sudah selesai), dan
+menampilkannya di layar kiosk (stasiun 7, sudah selesai).

@@ -1,8 +1,9 @@
-"""FastAPI — Tahap 3 (Inspeksi Cacat Produk, RAG).
+"""FastAPI — Inspeksi Cacat Produk (deteksi DINOv2-seg + RAG).
 
-Tahap 1 (ada/tidak cacat) dan 2 (lokasi & luas) sengaja 501: model YOLO milik
-Rifan belum ada. Set DEMO_MODE=1 untuk mengaktifkan /detect palsu yang JELAS
-ditandai `mock: true` supaya UI bisa didemokan tanpa mengarang hasil model.
+`/api/detect` memakai model utama `models/dinov2_semi_10shot_s42.pt`
+(arsitektur `src/ml/dinov2_seg.py`, adapter `src/ml/infer.py`).
+Set DEMO_MODE=1 untuk payload palsu yang JELAS ditandai `mock: true`.
+Status checkpoint: lihat docs/audit_dinov2_semi_10shot.md (saat ini degenerate).
 """
 
 from __future__ import annotations
@@ -26,6 +27,7 @@ sys.path.insert(0, str(SRC))
 from shared.constants import CLASS_NAMES, CLASS_INFO, decide  # noqa: E402
 from rag.rag import build_inspection_report, ollama_status, get_searcher  # noqa: E402
 from rag.kb import CLASS_META, load_all_knowledge  # noqa: E402
+from ml.infer import detect_image as run_detect  # noqa: E402
 
 DEMO_MODE = os.environ.get("DEMO_MODE", "0") == "1"
 START = time.time()
@@ -37,7 +39,7 @@ app.add_middleware(
 
 
 class Box(BaseModel):
-    class_name: str = Field(..., description="salah satu dari 12 kelas cacat")
+    class_name: str = Field(..., description="nama kelas taxonomy, mis. short_shot / flash / minus_collar")
     confidence: float = Field(..., ge=0.0, le=1.0)
     area_pct: float = Field(..., ge=0.0, description="luas cacat dalam % area gambar")
     bbox: Optional[List[float]] = None
@@ -96,22 +98,41 @@ def inspection_report(req: InspectionRequest):
 
 @app.post("/api/detect")
 async def detect(file: UploadFile = File(...)):
-    """Tahap 1–2 (YOLO) belum ada. Tanpa DEMO_MODE → 501 jujur."""
-    if not DEMO_MODE:
-        raise HTTPException(501, detail={
-            "pesan": "Tahap 1–2 (deteksi cacat & luas) belum aktif: model YOLO belum tersedia.",
-            "tahap": [1, 2], "aktif": 3,
-        })
-    await file.read()
-    demo_boxes = [
-        {"class_name": "short_shot", "confidence": 0.82, "area_pct": 1.4},
-        {"class_name": "flash", "confidence": 0.61, "area_pct": 0.3},
-    ]
-    return {"mock": True,
-            "catatan": "DEMO_MODE=1 — kotak ini BUKAN keluaran model, hanya untuk demo alur.",
-            "boxes": demo_boxes, "stats": {"total": len(demo_boxes),
-                                           "coverage_pct": sum(b["area_pct"] for b in demo_boxes)},
-            "verdict": decide(demo_boxes)}
+    """Deteksi cacat dengan model utama DINOv2-seg (models/dinov2_semi_10shot_s42.pt).
+
+    Set DEMO_MODE=1 untuk payload palsu yang JELAS ditandai `mock: true`.
+    """
+    if DEMO_MODE:
+        await file.read()
+        demo_boxes = [
+            {"class_name": "short_shot", "confidence": 0.82, "area_pct": 1.4},
+            {"class_name": "flash", "confidence": 0.61, "area_pct": 0.3},
+        ]
+        return {"mock": True,
+                "catatan": "DEMO_MODE=1 — kotak ini BUKAN keluaran model, hanya untuk demo alur.",
+                "boxes": demo_boxes, "stats": {"total": len(demo_boxes),
+                                               "coverage_pct": sum(b["area_pct"] for b in demo_boxes)},
+                "verdict": decide(demo_boxes)}
+
+    raw = await file.read()
+    if not raw:
+        raise HTTPException(400, detail="file kosong")
+    import numpy as np
+    import cv2
+
+    arr = cv2.imdecode(np.frombuffer(raw, np.uint8), cv2.IMREAD_COLOR)
+    if arr is None:
+        raise HTTPException(400, detail="gambar tidak bisa dibaca")
+    try:
+        out = run_detect(arr)
+    except FileNotFoundError as e:
+        raise HTTPException(503, detail={"pesan": str(e), "model": "dinov2_semi_10shot_s42.pt"})
+    boxes = out["boxes"]
+    return {"mock": False, "model": "dinov2_semi_10shot_s42",
+            "boxes": boxes,
+            "stats": {"total": len(boxes),
+                      "coverage_pct": round(sum(b["area_pct"] for b in boxes), 3)},
+            "verdict": decide(boxes)}
 
 
 if FRONTEND.exists():

@@ -1,5 +1,14 @@
 # Decision Log — Capstone QC (Sukma)
 
+> **STATUS ANGKA (17 Des 2026).** Isi log di bawah ini adalah catatan
+> historis sesi 29 Nov 2026 (scope 2 part, 5 kelas, 2.234 citra).
+> **Scope final penelitian sekarang: 1 part `PART UPPR-CVR LWR-CVR`,
+> 4 kelas cacat + OK, 920 citra (555 NG + 365 OK).** Rujukan angka
+> yang berlaku: `docs/FAKTA_PROJECT.md`, `docs/defect_taxonomy.md`,
+> dan `tools/audit/check_facts.py`. Alasan penyempitan: lihat
+> `docs/KOREKSI_YOLO_DAN_SCOPE_20261217.md` dan
+> `docs/SESI_20261217_scope_1part.md`.
+
 **Sumber:** Sesi pemetaan kebutuhan 29 Nov 2026. Berisi 7 pertanyaan kunci
 (yang diajukan sebelum mulai kerja) + jawaban final yang disepakati.
 Dipakai untuk narasi Bab I–III & supaya tidak bolak-balik tanya.
@@ -154,3 +163,53 @@ Backlog (belum dibangun): batch, laporan PDF, analitik tren/Pareto, halaman admi
 - [x] Q5 stack HTML/CSS/JS — final
 - [x] Q6 3 fitur prioritas — final (diimplementasi)
 - [x] Q7 revisi Bab I–III — final
+
+---
+
+## D7 — Checkpoint UNet scratch 10-shot (Rifan) ditahan
+
+**Tanggal:** 5 Des 2026 · **Bukti:** `docs/audit_unet_scratch_10shot.md`
+
+Audit langsung isi `unet_scratch_10shot_s42.pt`: 118 tensor, `StandardUNet(4)`,
+31.037.828 param, cocok `strict=True`. Tapi forward pass → **100% Background**
+di 48 citra asli + 6 input sintetis. Tidak pernah keluar satu piksel cacat.
+
+Skor mIoU 0.8812 di notebook berasal dari `compute_image_metrics` yang memberi
+IoU = **1.0** untuk kelas absen (bukan di-skip). Prediksi kosong pun dapat 0.7445.
+
+Keputusan:
+- Checkpoint **tidak dipakai** sebagai baseline dashboard, tidak dikutip sebagai performa.
+- Adapter `mask → box → verdict` **ditunda** sampai checkpoint sehat tersedia.
+- Temuan masuk **Bab IV bagian keterbatasan** (bukan disembunyikan).
+- Rifan diminta kirim ulang: checkpoint dengan metadata training + sel evaluasi
+  yang menyimpan `pred_class`, `pred_conf`, `pred_area_pct` per citra.
+
+Catatan: pemilik sah audit ini = Rifan (model), Sukma hanya mengaudit untuk
+memastikan data yang masuk dashboard valid.
+
+---
+
+## D8 — DINOv2 semi 10-shot dipasang sebagai model utama, tapi checkpoint ditahan
+
+**Tanggal:** 6 Des 2026 · **Bukti:** `docs/audit_dinov2_semi_10shot.md`
+
+`dinov2_semi_10shot_s42.pt` (126 MB) diterima. Struktur: DINOv2 ViT-S/14 + decoder
+U-Net kustom, 291 tensor, 4 kelas (`Background`, `Short_Mold`, `Flash`, `Minus_Collar`).
+Arsitektur direkonstruksi di `src/ml/dinov2_seg.py` dan lolos `strict=True` 0/0.
+
+Hasil forward: **sama seperti UNet — 100% Background** di semua input (48 citra
+asli + 6 sintetis + 5 resolusi). Uji 24 varian wiring decoder tak ada yang
+memisahkan NG dari OK. Fitur decoder punya variansi spasial, `seg_head` datar →
+training/head kolaps, bukan wiring atau backbone.
+
+Keputusan:
+- DINOv2 dipasang sebagai **model utama** `/api/detect` (bukan 501 lagi):
+  `src/ml/infer.py` (mask → box → payload) + `src/backend/app/main.py`.
+- Tapi karena checkpoint degenerate, endpoint sementara selalu `boxes=[]` → ACCEPT.
+  **Jangan didemokan ke dosen tanpa menyebut status checkpoint.**
+- Nol ubah UI: begitu checkpoint sehat menggantikan file `.pt`, output langsung nyata.
+- Kelas `silver_streak` + `filter_media_over` belum bisa keluar (head cuma 4 kelas).
+  Gap ini masuk keterbatasan Bab IV, bersama temuan UNet.
+- Rifan diminta: checkpoint dengan metadata training + pseudo-label stats.
+- Catatan: model inference butuh `torch` + `opencv-python`; venv proyek saat ini
+  belum punya `torch` (lewat python global). `requirements-rag.txt` sudah ditambah.

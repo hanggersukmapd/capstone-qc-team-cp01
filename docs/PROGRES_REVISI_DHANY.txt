@@ -1,0 +1,217 @@
+PROGRES REVISI LAPORAN CAPSTONE — ARAHAN BU DHANNY
+=================================================================
+Berkas hasil   : proposals/guide_captsone/PROPOSAL_CAPSTONE_Sukma_20261214.docx
+Skrip revisi   : docs/laporan/revise_dhany.py   (jalankan ulang kapan pun, exit 0)
+Status         : SIAP DIBACA / DIREVIEW — 1 file untuk 2 submit
+Update terakhir: 14 Des 2026, 23:40
+
+
+0. INTI ARAHAN: SATU LAPORAN, DUA SUBMIT
+----------------------------------------
+Bu Dhanny minta cukup SATU FILE, bukan dua versi. Satu file yang sama dipakai
+untuk dua keperluan sekaligus:
+  (1) Dosen pembimbing -> sidang seminar proposal (nilai UAS)
+  (2) Dosen kelas CP   -> penilaian TB2
+
+Cara satu file bisa lolos dua-duanya:
+  - Struktur ikut TEMPLATE PROPOSAL TI 2026 (Bab I-IV + Daftar Pustaka)
+  - Isi Bab IV ikut KERANGKA CP (4.1 .. 4.4), 4.5 Implementasi DIHAPUS
+  - Sampul sudah "PROPOSAL PENELITIAN"
+  - Tidak ada klaim implementasi/hasil (aplikasi belum jadi)
+  - Konsekuensi: JANGAN kirim dua versi berbeda ke dua dosen. Kalau pembimbing
+    minta revisi, revisi lalu kirim versi final ke keduanya.
+
+
+1. HASIL AKHIR (ANGKA NYATA DARI DOKUMEN)
+-----------------------------------------
+  paragraf      : 302
+  tabel         : 8
+  gambar        : 11
+  placeholder   : 0        (sebelumnya 29 penanda [BELUM ADA])
+  heading       : 52, sudah ikut template 2026
+  daftar isi    : 45 entri
+  daftar tabel  : 5 entri
+  daftar gambar : 10 entri
+  daftar lampiran: 1 entri
+  ukuran berkas : 4.021.913 byte (~3,8 MB)
+  arsip media   : 14 PNG, terbaca utuh (zip testzip = None)
+
+  Catatan: nomor halaman pada daftar isi masih "1" semua karena Word belum
+  menghitung ulang kolom PAGEREF. Sudah dipasang penanda w:updateFields=true
+  di settings.xml, jadi Word akan memperbarui sendiri saat berkas dibuka
+  (jawab "Yes" kalau muncul pertanyaan update field).
+
+
+2. YANG SUDAH DIKERJAKAN (MANDIRI, TANPA WAFIQ/RIFAN)
+-----------------------------------------------------
+A1  Klaim implementasi/hasil dicabut.
+    Semua kalimat "sudah berjalan / sudah diuji / berhasil / menghasilkan"
+    yang berbunyi sebagai laporan selesai sudah diubah menjadi bentuk
+    rencana ("dirancang", "direncanakan", "ditargetkan").
+    Sisa kata hasil yang tinggal hanya yang sah secara bahasa, mis. "deteksi
+    objek menghasilkan kotak pembatas" (definisi teori, bukan hasil kita).
+
+A2  Bab V diubah menjadi "BAB V KESIMPULAN SEMENTARA", isi bernomor 1-3.
+    Sub-bab 5.2 Saran beserta Gambar 5.1 dihapus.
+
+A3  Bab 4.5 Implementasi dihapus seluruhnya (heading induk + 4.5.1-4.5.4).
+    Isi dashboard dipindahkan menjadi rancangan di 4.4.3.
+
+A4  Seluruh 29 slot kosong diisi. Rincian yang paling penting:
+      1.5.1 Analisis Aspek Manufakturabilitas
+      1.5.3 Analisis Karakteristik Produk (+ acuan ISO 20457:2026 &
+            ISO 9001:2026, bobot kritis/mayor/minor)
+      1.6 Skenario Pemanfaatan Produk
+      4.2.1 Fungsi Utama Produk
+      4.2.3 Batasan Produk Dikembangkan
+      4.3.1 Hardware (satu paragraf, satu PC tanpa GPU + kamera + layar)
+      4.3.2 Software (satu paragraf: PHP, JavaScript, SQLite, HTML, CSS)
+      4.4.4 Gantt Chart + metode pengujian
+      Lampiran 2 diubah dari "Hasil Wawancara" -> "Prosedur Pengolahan Data"
+    Sampul diubah menjadi "PROPOSAL PENELITIAN".
+
+A5  3.1 Tahapan Pengembangan + Gantt rencana di 4.4.4 terpasang.
+    Gambar: docs/laporan/figures/gambar_gantt_rencana.png
+
+A6  Wireframe kiosk operator dan dashboard terpasang di 4.4.3.
+    Gambar: docs/laporan/figures/gambar_wireframe_kiosk.png
+
+A7  Sub-bab liar dirapikan ke susunan template 2026 (4 bab).
+
+A8  Penomoran rujukan diperbaiki dan konsisten:
+      Gambar 2.1, 3.1, 3.2, 3.3, 4.1, 4.2, 4.3, 4.4, 4.5, 4.6
+      Tabel  2.1, 3.1, 3.2, 4.1, 4.2
+    Tidak ada lagi rujukan "Diagram 4.1" atau nomor yang bergeser.
+    Daftar isi/tabel/gambar/lampiran dibangun ulang dari heading aktual.
+
+
+3. ANGKA YANG WAJIB KONSISTEN — SUDAH DICEK
+-------------------------------------------
+  (Scope final 17 Des 2026: 1 part, 4 kelas cacat + OK, 920 citra.)
+  920    = total citra produksi tervalidasi (PART UPPR-CVR LWR-CVR)
+  555    = NG (cacat)          365 = OK
+  Kelas cacat (4) :
+     D1 short_shot         92   (UPPR-CVR  92)               Kritis
+     D2 flash             161   (UPPR-CVR 161)               Mayor
+     D3 filter_media_over  67   (UPPR-CVR  67)               Mayor
+     D4 minus_collar      235   (UPPR-CVR 235)               Kritis
+     Ng total   92+161+67+235 = 555  (cocok)
+  Part (1) :
+     UPPR-CVR LWR-CVR      =  920   (365 OK + 555 NG)
+     GRILLE ROOM VENT ASSY = 1.314  -> ARSIP, tidak diindeks
+  Subset : latih 736 (80%) | validasi 92 (10%) | uji 92 (10%)
+  Pemeriksaan silang: OK + NG = total, dan jumlah kelas cacat = NG. Cocok.
+
+
+4. KETERBATASAN YANG DITULIS TERBUKA (SESUAI ARAHAN)
+----------------------------------------------------
+  - Label masih tingkat gambar (image-level), belum ada kotak pembatas.
+  - Sebaran kelas timpang. Kelas tidak lagi tercampur antar part karena scope
+    dipersempit ke satu part (UPPR-CVR LWR-CVR); GRILLE dan silver_streak
+    keluar dari dataset penelitian, tetap di disk sebagai arsip.
+  - filter_media_over hanya 67 citra, jadi kelas minoritas.
+  - Metrik model belum diisi; angka notebook lama tidak dipakai.
+  - Toleransi dimensi, waktu siklus, dan reject rate dari bagian produksi
+    belum diperoleh, dicatat sebagai keterbatasan.
+
+
+5. YANG MASIH MENUNGGU PIHAK LAIN
+---------------------------------
+  Wafiq  : angka kuantitatif 1.5.1 (waktu siklus, reject rate, kapasitas
+           per shift). Teks 1.5.1 sudah terisi kualitatif; begitu angka
+           kantor ada, cukup tambahkan satu kalimat di paragraf itu.
+  Rifan  : angka metrik model (accuracy, precision, recall, F1) untuk
+           Tabel 4.2 dan Bab V butir 3. Belum diisi sama sekali, sengaja.
+
+
+6. CHECKLIST BU DHANNY — STATUS
+-------------------------------
+  [v] Rumusan masalah = kalimat tanya, 3 butir, di Bab I (tidak disentuh)
+  [v] Tujuan 1:1 dengan rumusan masalah
+  [v] Satu file untuk dua dosen
+  [v] Bab IV tanpa 4.5 Implementasi
+  [v] Tidak ada "sudah/telah/berhasil/menghasilkan" untuk yang belum ada
+  [v] Kesimpulan Sementara bernomor, tanpa saran
+  [v] Timeline lewat Gantt di 4.4.4 (template 2026 tidak pakai 3.7)
+  [v] Wireframe 2 halaman terlampir
+  [v] Hardware/Software satu paragraf, tanpa tabel spesifikasi server
+  [v] Angka cocok FAKTA_PROJECT.md
+  [v] Keterbatasan ditulis terbuka
+  [ ] Sitasi APA 7 via Mendeley/Zotero
+  [ ] Kartu Asistensi dilampirkan
+  [ ] Tanda tangan dosen pembimbing
+  [ ] Nomor halaman daftar isi (buka Word, jawab Yes saat update field)
+
+
+7. LANGKAH BERIKUTNYA (BESOK, URUT PRIORITAS)
+---------------------------------------------
+  1. Buka docx di Word, jawab YES saat update field -> cek nomor halaman.
+  2. Baca cepat Bab I 1.1-1.4 (tidak disentuh) pastikan masih sinkron.
+  3. Pastikan daftar pustaka hasil ekspor Mendeley/Zotero (APA 7).
+  4. Minta tanda tangan pembimbing (Halaman Persetujuan).
+  5. Kirim SATU file yang sama ke dosen pembimbing + dosen kelas CP.
+  Kalau waktu mepet: "yang penting pas TB2 ada saja hasil laporannya."
+
+
+8. BERKAS TERKAIT
+-----------------
+  proposals/guide_captsone/PROPOSAL_CAPSTONE_Sukma_20261214.docx   HASIL
+  proposals/guide_captsone/LAPORAN_CAPSTONE_TEMPLATE2026-FULL_Sukma_20261213.docx
+                                                        template acuan (jangan edit)
+  docs/laporan/LAPORAN_CAPSTONE_BAB1-5_Sukma_20261206.docx  cadangan lama (jangan edit)
+  docs/laporan/revise_dhany.py        skrip revisi (jalankan ulang = hasil sama)
+  docs/laporan/build_figures_dhany.py generator 2 gambar baru
+  docs/laporan/dump_docx.py           utilitas dump docx ke teks
+  docs/CATATAN_SEMINAR.md             catatan lengkap arahan Bu Dhanny
+  docs/FAKTA_PROJECT.md               sumber angka (920 / 555 / 365)
+  docs/RENCANA_EKSEKUSI_DHANY.md      rencana paket A/B/C/D awal
+
+9. REVISI 4 POIN HASIL BAHASAN RIFAN (15 Des 2026)
+--------------------------------------------------
+Skrip: docs/laporan/revise_4poin.py  (jalankan ulang = idempoten untuk 1-3;
+pustaka dilewati kalau sudah ada). Gambar: docs/laporan/build_figure_prototype.py
+
+  [1] Bab III 3.3: metode "iterative incremental" -> "Prototype"
+      - par 182 ditulis ulang: 5 tahap siklus + 4 rencana iterasi + sitasi
+        (Pressman & Maxim, 2014)
+      - par 183 baru: kriteria selesai tiap iterasi
+      - Gambar 3.3 diganti total: gambar lama = tahapan LINEAR (waterfall),
+        bertentangan dengan teks. Gambar baru = siklus tertutup 5 kotak
+        (Komunikasi -> Perancangan cepat -> Pembentukan prototipe ->
+        Evaluasi pengguna -> Perbaikan -> kembali). Blob diganti langsung di
+        media/image4.png, ukuran 15,0 x 7,0 cm (rasio 2,14).
+      - Caption + DAFTAR GAMBAR: "Tahapan Metode Pengembangan" ->
+        "Siklus Metode Prototype"
+
+  [2] Uji black-box + System Usability Scale (SUS) eksplisit
+      - par 256: tiga tingkatan uji, "black-box" disebut, SUS 10 butir
+        (Brooke, 1996; Lewis, 2018)
+      - Tabel 4.1 baris 4: metode -> "Uji fungsional black-box dengan skenario
+        citra cacat dan citra baik (masukan-keluaran diperiksa tanpa menelaah kode)"
+      - Tabel 4.1 baris 6: metode -> "kuesioner SUS 10 butir"; indikator ->
+        "Skor SUS 0-100 + keberhasilan tugas tanpa bantuan + waktu keputusan"
+      - par 258: tiga ukuran non-model (tambah skor SUS 0-100)
+
+  [3] Istilah "kiosk" -> "antarmuka web" / "layar inspeksi" di 24 titik
+      Sisa kemunculan "kiosk" di teks: 0. Diganti per-run supaya field
+      PAGEREF di DAFTAR GAMBAR/DAFTAR TABEL tidak rusak.
+
+  [4] 3.1 par 169: satu kalimat "Model klasifikasi dipakai sebagai masukan bagi
+      lapisan keputusan dan antarmuka; penelitian ini tidak mengevaluasi
+      kontribusi arsitektur model..." -> menutup pertanyaan "kalau tujuannya
+      sistem, model buat apa?"
+
+  Pustaka: 24 -> 27 entri, urut abjad, hanging indent 1,27 cm, TNR 12.
+    Brooke, J. (1996)        10.1201/9781498710411-35
+    Lewis, J. R. (2018)      10.1080/10447318.2018.1455307
+    Pressman & Maxim (2014)  ISBN 9780078022128 (OpenLibrary: McGraw-Hill, 2014, 976 hlm)
+
+  Referensi PDF: docs/referensi/ 14 berkas + INDEX.md (baru).
+    Shi (2024) akhirnya dapat PDF penuh 270 MB dari mdpi.com/1424-8220/24/14/4660/pdf
+    (percobaan awal salah URL -> artikel yang salah, sudah dibuang).
+
+  Masih terbuka:
+    - nomor halaman DAFTAR ISI/GAMBAR/TABEL: buka di Word, jawab "Yes" saat
+      ditanya update field (w:updateFields sudah true)
+    - Tabel 4.2 kosong menunggu Rifan
+    - Kartu asistensi + tanda tangan pembimbing

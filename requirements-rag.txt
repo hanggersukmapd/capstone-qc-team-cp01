@@ -8,3 +8,7 @@ rank-bm25
 numpy
 # opsional — dense embedding lokal (torch CPU ~250MB)
 # sentence-transformers
+# Model utama /api/detect: DINOv2-seg (models/dinov2_semi_10shot_s42.pt)
+# torch CPU: pip install torch torchvision --index-url https://download.pytorch.org/whl/cpu
+torch
+opencv-python

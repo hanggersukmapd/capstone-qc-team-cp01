@@ -5,20 +5,20 @@ Frontend (Sukma) menyalin nilai ini ke TypeScript; jangan hitung ulang di UI.
 """
 from __future__ import annotations
 
-# --- Kelas cacat (urutan = class id YOLO) ---------------------------------
-# Final 5 kelas (disepakati 29 Nov): 4 awal + minus_collar.
-# Total 2234 img = 989 NG (5 kelas) + 1245 OK.
+# --- Kelas cacat (urutan = class id pada data.yaml) -----------------------
+# Final 4 kelas (scope 17 Des 2026): dataset penelitian 1 part UPPR-CVR LWR-CVR.
+# Total 920 img = 555 NG (4 kelas) + 365 OK.
+# silver_streak dikeluarkan: hanya ada di GRILLE (di luar scope) dan folder
+# NG - SILVER di UPPR-CVR kosong. Lihat docs/SESI_20261217_scope_1part.md.
 CLASS_NAMES = [
-    "short_shot", "flash", "silver_streak",
-    "filter_media_over", "minus_collar",
+    "short_shot", "flash", "filter_media_over", "minus_collar",
 ]
 
 CLASS_INFO = {
     "short_shot":       {"kode": "D1", "kategori": "Dimensional", "severity": "kritis", "warna": "#da1e28"},
     "flash":            {"kode": "D2", "kategori": "Dimensional", "severity": "mayor",  "warna": "#f1c21b"},
-    "silver_streak":    {"kode": "D3", "kategori": "Surface",     "severity": "minor",  "warna": "#0f62fe"},
-    "filter_media_over":{"kode": "D4", "kategori": "Dimensional", "severity": "mayor",  "warna": "#f1c21b"},
-    "minus_collar":     {"kode": "D5", "kategori": "Dimensional", "severity": "kritis", "warna": "#da1e28"},
+    "filter_media_over":{"kode": "D3", "kategori": "Dimensional", "severity": "mayor",  "warna": "#f1c21b"},
+    "minus_collar":     {"kode": "D4", "kategori": "Dimensional", "severity": "kritis", "warna": "#da1e28"},
 }
 
 SEVERITY_WEIGHT = {"kritis": 12.0, "mayor": 6.0, "minor": 2.0,
@@ -78,18 +78,15 @@ def decide(boxes: list[dict]) -> dict:
 
 
 if __name__ == "__main__":
-    assert len(CLASS_NAMES) == 5
+    assert len(CLASS_NAMES) == 4
     assert set(CLASS_NAMES) == set(CLASS_INFO)
     # tanpa box -> ACCEPT 100
     assert decide([])["score"] == 100
-    # 1 minor (silver_streak) conf rendah -> ACCEPT
-    a = decide([{"class_name": "silver_streak", "confidence": 0.30, "area_pct": 0.2}])
-    assert a["verdict"] == "ACCEPT", a
     # 1 kritis (minus_collar) -> REJECT, skor <= 49
     b = decide([{"class_name": "minus_collar", "confidence": 0.87, "area_pct": 1.0}])
     assert b["verdict"] == "REJECT" and b["score"] <= 49, b
-    # minor semua tapi coverage >= 2% -> REJECT luas, skor <= 69
-    c = decide([{"class_name": "silver_streak", "confidence": 0.9, "area_pct": 2.1}])
+    # mayor semua tapi coverage >= 2% -> REJECT luas, skor <= 69
+    c = decide([{"class_name": "flash", "confidence": 0.9, "area_pct": 2.1}])
     assert c["verdict"] == "REJECT" and c["score"] <= 69, c
     # 1 mayor (flash) -> REVIEW
     d = decide([{"class_name": "flash", "confidence": 0.8, "area_pct": 0.5}])

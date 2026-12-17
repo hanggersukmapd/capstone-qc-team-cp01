@@ -21,10 +21,15 @@ from typing import Dict
 ROOT = Path(__file__).resolve().parent.parent
 DATASET = ROOT / "RAW_IMAGE_PARTS" / "PARTS"
 
+# Scope penelitian (17 Des 2026): 1 part saja, 4 kelas, 920 citra.
+# GRILLE ROOM VENT ASSY dikeluarkan dari dataset penelitian — foldernya tetap
+# ada di disk sebagai arsip, tapi tidak diindeks di sini.
+# Lihat docs/SESI_20261217_scope_1part.md.
+PART_SCOPE = "PART UPPR-CVR LWR-CVR"
+
 # Nama folder asli di dataset -> kelas kontrak. `OK` = negative class.
 FOLDER_TO_CLASS = {
     "NG - SHORT MOLD": "short_shot",
-    "NG - SILVER": "silver_streak",
     "NG - FLASHES": "flash",
     "NG - FILTER MEDIA OVER": "filter_media_over",
     "NG - MINUS COLLAR": "minus_collar",
@@ -43,6 +48,8 @@ def build_index() -> Dict[str, dict]:
         return idx
     for part_dir in sorted(DATASET.iterdir()):
         if not part_dir.is_dir():
+            continue
+        if part_dir.name != PART_SCOPE:
             continue
         for cls_dir in sorted(part_dir.iterdir()):
             if not cls_dir.is_dir():
@@ -80,9 +87,9 @@ if __name__ == "__main__":
     print(f"total gambar berlabel: {len(idx)}")
     for k, n in sorted(counts().items(), key=lambda kv: -kv[1]):
         print(f"  {k:20s} {n}")
-    # self-check: 5 kelas cacat + OK, total 2234 (kontrak docs/defect_taxonomy.md)
+    # self-check: 4 kelas cacat + OK, total 920 (kontrak docs/defect_taxonomy.md)
     c = counts()
     assert set(c) == set(FOLDER_TO_CLASS.values()), c
-    assert sum(c.values()) == 2234, sum(c.values())
-    assert c["OK"] == 1245 and sum(v for k, v in c.items() if k != "OK") == 989, c
+    assert sum(c.values()) == 920, sum(c.values())
+    assert c["OK"] == 365 and sum(v for k, v in c.items() if k != "OK") == 555, c
     print("gt_index self-check OK")

@@ -44,3 +44,11 @@ dist/
 Gemini_Generated_Image_p1qk6zp1qk6zp1qk.jpg
 RAW_IMAGE_PARTS/
 proposals/guide_captsone/
+
+# Dokumen referensi (PDF 308 MB) + backup docx lokal — jangan di-push
+docs/referensi/
+docs/laporan/BACKUP_*.docx
+docs/laporan/__pycache__/
+
+# Duplikat zip dari app/ (tidak perlu di repo)
+app.zip

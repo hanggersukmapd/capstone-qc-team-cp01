@@ -124,10 +124,9 @@ function stopCam() {
   els.placeholder.classList.remove("hidden");
 }
 
-// Kelas = CLASS_NAMES src/shared/constants.py (5 kelas, urutan = id YOLO).
+// Kelas = CLASS_NAMES src/shared/constants.py (4 kelas, urutan = id di data.yaml).
 const SIM_CLASSES = [
-  "short_shot", "flash", "silver_streak",
-  "filter_media_over", "minus_collar",
+  "short_shot", "flash", "filter_media_over", "minus_collar",
 ];
 
 // Simulasi deteksi. Nanti: kirim frame ke WS, terima {verdict, confidence, defects}.

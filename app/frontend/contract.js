@@ -11,16 +11,14 @@ const SEVERITY = {
 const DEFECT_CLASSES = {
   short_shot:       { id: "D1", kategori: "Dimensional", nama: "Short Shot" },
   flash:            { id: "D2", kategori: "Dimensional", nama: "Flash" },
-  silver_streak:    { id: "D3", kategori: "Surface",     nama: "Silver Streak" },
-  filter_media_over:{ id: "D4", kategori: "Dimensional", nama: "Filter Media Over" },
-  minus_collar:     { id: "D5", kategori: "Dimensional", nama: "Minus Collar" },
+  filter_media_over:{ id: "D3", kategori: "Dimensional", nama: "Filter Media Over" },
+  minus_collar:     { id: "D4", kategori: "Dimensional", nama: "Minus Collar" },
 };
 
 // severity per kelas (dari tabel taxonomy)
 const CLASS_SEVERITY = {
   short_shot: "kritis", minus_collar: "kritis",
   flash: "mayor", filter_media_over: "mayor",
-  silver_streak: "minor",
 };
 
 const COVERAGE_NG_PCT = 2.0;
