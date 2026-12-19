@@ -1,0 +1,25 @@
+Subjek: Revisi Proposal Penelitian — Hangger Sukma Prima Darsono (41522010226) — Rev. 6
+
+Selamat pagi/siang Bu Dhanny,
+
+Saya Hangger Sukma Prima Darsono, mahasiswa Capstone Project Teknik Informatika (NIM 41522010226). Berikut saya kirimkan revisi proposal penelitian setelah masukan dari Ibu, versi terbaru (rev. 6). Link Google Drive:
+
+[LINK GDOCS REV6 — tempel di sini]
+
+Ringkasan perubahan pada revisi ini:
+
+1. Tanda merah/komentar pada naskah sudah dihapus; seluruh teks kembali hitam normal.
+2. Ditambahkan subbab baru 1.2 Identifikasi Masalah (6 butir), sehingga penomoran subbab berikutnya bergeser: 1.3 Perumusan Masalah, 1.4 Tujuan Penelitian, 1.5 Batasan Masalah, 1.6 Sistematika Penulisan.
+3. Rujukan silang di Bab IV disesuaikan menjadi "Subbab 1.4".
+4. Daftar Isi, Daftar Tabel, Daftar Gambar, dan Daftar Lampiran diperbarui agar nomor halaman sesuai naskah terbaru.
+
+Isi dokumen tetap mengacu pada lingkup rev. 4: 1 part (UPPR-CVR / LWR-CVR), 4 kelas cacat D1-D4, 920 citra (555 NG + 365 OK), pembagian 736 latih / 92 validasi / 92 uji.
+
+Mohon kiranya Ibu dapat memeriksa revisi ini. Terima kasih atas waktu dan arahannya. Saya tunggu masukan selanjutnya.
+
+Hormat saya,
+
+Hangger Sukma Prima Darsono
+NIM 41522010226
+Program Studi Teknik Informatika — Fakultas Ilmu Komputer
+Universitas Mercu Buana
